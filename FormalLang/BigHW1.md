@@ -6,5 +6,5 @@ stateDiagram-v2
     [*] --> q0
     q' --> [*]
 
-    class q' accept
+    style q2 stroke:#e53935,stroke-width:3px,fill:none
 ```
