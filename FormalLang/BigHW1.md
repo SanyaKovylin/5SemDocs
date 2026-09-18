@@ -321,7 +321,7 @@ class q2,q1,q0,q-1,q-2 accept;
 
   ``` mermaid
  flowchart LR
-
+  classDef accept stroke:#e53935,stroke-width:3px;
  start(( )) --> 0f((q0F))
 
  
@@ -339,14 +339,212 @@ class q2,q1,q0,q-1,q-2 accept;
  2f --> |c| 2t((q2T))
 
  2t --> |b| 2t
-
+ class 0f,1f,2f,1t,2t accept;
  ```
 
 #### Задача 5
  ![alt text](images/9.png)
 
+Классы определяем  аналогично задаче 3
+
+ ``` mermaid
+ flowchart LR
+  classDef accept stroke:#e53935,stroke-width:3px;
+
+ start(( )) --> q0((q0))
+ q0 --> |b| q-1((q-1))
+ q0 --> |a| q1((q1))
+ q1 --> |a| q2((q2))
+ q1 --> |b| q0
+ q2 --> |b| q1
+ q2 --> |a| q3((q3))
+ q3 --> |b| q2
+ q-1 --> |a| q0
+
+class q3,q2,q1,q0,q-1 accept;
+ ```
 
 #### Задача 6
 ![alt text](images/10.png)
 
-qABC, где A $\in$ {E, O} - четность текущей позиции; B $\in$ {0,1} - четность букв $a$ на нечетных местах; C $\in$ {0, 1} - четность букв $b$ на четных местах;
+qABC, где A $\in$ {E, O} - четность текущей позиции; B $\in$ {0,1} - четность букв $a$ на нечетных местах; C $\in$ {0, 1} - четность букв $b$ на четных местах; 
+
+ ``` mermaid
+ flowchart LR
+ classDef accept stroke:#e53935,stroke-width:3px;
+
+ start(( )) --> E00((qE00))
+ E00 --> |b| O00((qO00))
+ E00 --> |a| O10((qO10))
+
+ O00 --> |a| E00
+ O00 --> |b| E01((qE01))
+
+ E01 --> |b| O01((qO01))
+ E01 --> |a| O11((qO11))
+ 
+ O01 --> |a| E01
+ O01 --> |b| E00
+
+ E10 --> |b| O10
+ E10 --> |a| O00
+
+ O10 --> |a| E10
+ O10 --> |b| E11((qE11))
+
+ E11 --> |b| O11
+ E11 --> |a| O01
+
+ O11 --> |a| E11
+ O11 --> |b| E10((qE10))
+
+ class E01,O01 accept;
+ ```
+
+### Задачи на определение регулярности языка 
+
+#### Задача 1
+
+![alt text](images/11.png)
+
+Для произвольного $P$:
+
+1. $\omega = a^Pba^Pb$
+2. $\omega = xyz$
+3. $|xy| \le P \Rightarrow xy = a^m$
+4. $x = a^l, y = a^{m - l}, z = a^{P - m}ba^Pb$
+5. $xy^2z = a^{P + (m - l)}ba^Pb$
+6. $|y| \ge 1 \Rightarrow m \gt l \Rightarrow P + (m - l) \gt P$
+7. $xy^2z \notin \mathbb{L}$
+
+Следовательно язык не регулярный по отрицанию Леммы о разрастании
+
+#### Задача 2
+
+![alt text](images/12.png)
+
+Для произвольного $P$:
+
+Достаточно рассмотреть $\omega = a^Pb$ и по пред. пункту получим что язык не регулярен
+
+
+#### Задача 3
+
+![alt text](images/13.png)
+
+Для произвольного $P$:
+
+1. $\omega = a^Pb^{2P}a^P$
+2. $\omega = xyz$
+3. $|xy| \le P \Rightarrow xy = a^m$
+4. $x = a^l, y = a^{m - l}, z = a^{P - m}ba^Pb$
+5. $xy^2z = a^{P + (m - l)}b^{2P}a^P$
+6. $|y| \ge 1 \Rightarrow m \gt l \Rightarrow P + (m - l) \gt P$
+7. $xy^2z \notin \mathbb{L}$
+
+Следовательно язык не регулярный по отрицанию Леммы о разрастании
+
+#### Задача 4
+
+![alt text](images/14.png)
+
+Для произвольного $P$:
+
+Достаточно рассмотреть $\omega = a^Pb^P$ и по пред. пункту получим что язык не регулярен
+
+#### Задача 5
+
+![alt text](images/15.png)
+
+Заметим $L \cap L(a^*b^*) = \{a^nb^n| n \in \mathbb{N}\}$. Здесь $"(" = a;")" = b$. Заметим, что полученный язык не регулярен по Задаче 1, значит и исходный не регулярен, так как в противном случае в силу того, что регулярные языки удовретворяют теоретико-множественным операциям, полученный был бы регулярен. 
+
+####  Задача 6
+
+![alt text](images/16.png)
+
+Для произвольного $N$:
+
+1. $\omega = a^{P_N}$
+2. $\omega = xyz$
+3. $|xy| \le N \Rightarrow xy = a^m$
+4. $x = a^l, y = a^{m - l}, z = a^{P_N - m}$
+5. $xy^{P_N}z = a^{P_N + P_N(m - l)}$
+6. $|y| \ge 1 \Rightarrow m \gt l \Rightarrow P_N(m - l + 1) \notin \mathbb{P}$
+7. $xy^{P_N}z \notin \mathbb{L}$
+
+Следовательно язык не регулярный по отрицанию Леммы о разрастании
+
+#### Задача 7
+
+![alt text](images/17.png)
+
+Заметим, что дополнение регулярного языка - регулярный язык $\Rightarrow$ дополнение нерегулярного нерегулярно $\Rightarrow$ т.к. мы имеем дополнение языка из задачи 6,то язык нерегулярный
+
+#### Задача 8
+
+![alt text](images/18.png)
+
+Для произвольного $N$:
+
+1. $\omega = a^{N^2}$
+2. $\omega = xyz$
+3. $|xy| \le N \Rightarrow xy = a^m$
+4. $x = a^l, y = a^{m - l}, z = a^{N^2 - m}$
+5. $xy^{2}z = a^{N^2 + (m - l)}$
+6. $|y| \lt N \Rightarrow m - l < N  \Rightarrow N^2 + (m-l) \lt N^2 + N \lt (N + 1)^2 $
+7. $xy^{2}z \notin \mathbb{L}$
+
+Следовательно язык не регулярный по отрицанию Леммы о разрастании
+
+#### Задача 9
+
+![alt text](images/19.png)
+
+Предположим, что язык ($L$) регулярен, тогда $L \cap L(ab^*c^*) = \{ab^nc^n| n \in \mathbb{N}\}$ - регулярен
+
+Для произвольного $P$:
+
+1. $\omega = ab^Pc^P$
+2. $\omega = xyz$
+3. $|xy| \le P \Rightarrow xy = ab^m$
+
+1 случай: 
+- $x = ab^k, y = b^{m - k}$
+- $xy^2z = ab^{P + (m- k)}c^P$
+- $(m - k) \gt 0 \Rightarrow xy^2z \notin L$
+2 случай: 
+- $x = \empty, y = ab^{m - k}$
+- $xy^2z = ab^{m- k}ab^Pc^P$
+- $xy^2z \notin L$ (т.к. две буквы $a$)
+
+Следовательно язык не регулярный по отрицанию Леммы о разрастании - Противорчие
+
+#### Задача 10
+
+![alt text](images/20.png)
+
+
+Для произвольного $P$:
+
+1. $\omega = a^Pb^Pc$
+2. $\omega = xyz$
+3. $|xy| \le P \Rightarrow xy = a^m$
+4. $x = a^l, y = a^{m - l}, z = a^{P - m}b^Pc$
+5. $xy^2z = a^{P + (m - l)}b^Pc$
+6. $|y| \ge 1 \Rightarrow m \gt l \Rightarrow P + (m - l) \gt P$
+7. $xy^2z \notin \mathbb{L}$
+
+Следовательно язык не регулярный по отрицанию Леммы о разрастании
+
+### Нетипичные задачи
+
+#### Задача 1
+
+![alt text](images/21.png)
+
+Возможны два варианта:
+
+1. Таких p бесконечно много, тогда язык описывается как $L(a*)$
+2. Таких p конечно, тогда существует максимальное $P \Rightarrow$ язык описывается автоматом с $P$ состояниями
+
+В любом случае язык является регулярным
