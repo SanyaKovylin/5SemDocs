@@ -5,6 +5,7 @@ build/*.toc
 build/logs/
 animations/.venv/
 animations/media/
+animations/slides/
 .DS_Store
 __pycache__/
 *.pyc
