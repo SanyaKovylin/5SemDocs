@@ -1,0 +1,175 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\graphicspath{{../figures/}}
+\geometry{margin=2.5cm}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+\newtheorem{definition}{Определение}
+\newtheorem{theorem}[definition]{Теорема}
+\newtheorem{lemma}[definition]{Лемма}
+\newtheorem{proposition}[definition]{Утверждение}
+\newtheorem{remark}[definition]{Замечание}
+\newtheorem{algorithm}[definition]{Алгоритм}
+\newtheorem{example}[definition]{Пример}
+
+\newcommand{\Attr}{\operatorname{Attr}}
+\newcommand{\Pre}{\operatorname{Pre}}
+\newcommand{\Inf}{\operatorname{Inf}}
+\newcommand{\prio}{\Omega}
+
+\title{Игры чётности: краткий конспект}
+\author{Конспект по материалам доклада}
+\date{\today}
+
+\begin{document}
+\maketitle
+\tableofcontents
+
+\section{Назначение и источники}
+Доклад охватывает две темы: базовую теорию игр чётности и более сложный алгоритм их решения. Основные источники закреплены по темам; остальные материалы используются как вспомогательные:
+\begin{enumerate}[label=\arabic*.]
+  \item M.~Boja\'nczyk, W.~Czerwi\'nski, \emph{An Automata Toolbox}, части 2--3 --- \textbf{основной источник для темы <<Parity Games>>} (определения, детерминированность, аттракторы, алгоритм Зелонки); глава 1 --- основа раздела о связи с автоматами.
+  \item M.~Jurdzi\'nski, ``Small Progress Measures for Solving Parity Games'', \emph{STACS 2000}, LNCS 1770, pp.~290--301 --- \textbf{основной источник для темы <<Parity Games, более сложный алгоритм>>}.
+  \item W.~Zielonka, ``Infinite games on finitely coloured graphs\ldots'', \emph{TCS}, 200(1--2):135--183, 1998 --- первоисточник рекурсивного алгоритма (вспомогательно).
+  \item C.-H.~L.~Ong, \emph{Automata, Logic and Games}, лекционные материалы, University of Oxford (вспомогательно).
+  \item M.~Jurdzi\'nski, R.~Lazi\'c, ``Succinct Progress Measures for Solving Parity Games'', arXiv:1702.05051v3, 2018 (вспомогательно, современное развитие).
+  \item Лекция 8 курса \emph{Algorithms, Logic and Games}: \href{https://www.mimuw.edu.pl/~bojan/slides/slajdomat/alg-course/08._Algorithms_for_solving_parity_games/?step=1}{слайды на сайте MIM UW} (вспомогательно); перечень всех шагов --- в \url{sources/alg_course_08_parity_games_slides/steps.md}.
+  \item E.~Gr\"adel, W.~Thomas, T.~Wilke (eds.), \emph{Automata, Logics, and Infinite Games}, LNCS 2500, 2002 (справочный фон).
+\end{enumerate}
+
+\begin{center}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.0cm} >{\raggedright\arraybackslash}p{11.0cm}@{}}
+\toprule
+\textbf{Тема доклада} & \textbf{Источники} \\
+\midrule
+Parity Games &
+\cite{toolbox,zielonka,ong,alg} \\
+Parity Games, более сложный алгоритм &
+\cite{jurdzinski,jurdzinski_lacic,alg_slides} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Базовые определения}
+\begin{definition}[Арена игры чётности]
+Арена игры чётности --- это ориентированный граф $G=(V,E)$ вместе с разбиением $V=V_0\sqcup V_1$ и функцией приоритета $\prio:V\to \{0,\ldots,d\}$. Вершины из $V_i$ контролируются игроком $i\in\{0,1\}$. Предполагается, что из каждой вершины исходит хотя бы одно ребро.
+\end{definition}
+
+\begin{definition}[Партия и победа]
+Партия, начинающаяся в $v_0$, есть бесконечный путь $v_0v_1v_2\ldots$, где при $v_k\in V_i$ следующий ход выбирает игрок $i$. Пусть
+\[
+\Inf(\pi)=\{p \mid \prio(v_k)=p \text{ для бесконечно многих }k\}.
+\]
+Игрок $0$ выигрывает партию $\pi$, если $\max \Inf(\pi)$ чётен; иначе выигрывает игрок $1$.
+\end{definition}
+
+\begin{definition}[Стратегия и выигрышная область]
+Стратегия игрока $i$ --- правило выбора исходящего ребра в вершинах $V_i$; позиционная (memoryless) стратегия зависит только от текущей вершины. Множество $W_i(G,\prio)$ --- выигрышная область игрока $i$, т.е. множество вершин, из которых он имеет выигрышную стратегию.
+\end{definition}
+
+\begin{theorem}[Позиционная детерминированность]
+Для любой игры чётности множества $W_0$ и $W_1$ образуют разбиение $V$, и каждый игрок имеет позиционную выигрышную стратегию на своей области.
+\end{theorem}
+
+\begin{example}[Простая арена]
+Пусть $V_0=\{a,c\}$, $V_1=\{b\}$, приоритеты $\prio(a)=0$, $\prio(b)=1$, $\prio(c)=2$, а рёбра таковы: $a\to b$, $a\to c$, $b\to b$, $c\to c$.
+\begin{center}
+\includegraphics[width=0.85\linewidth]{fig_brief_arena.png}
+\end{center}
+Из $a$ игрок $0$ выбирает ход $a\to c$; затем партия навсегда остаётся в вершине $c$ приоритета $2$, поэтому $\max\Inf(\pi)=2$ и игрок $0$ выигрывает. Если же из $a$ пойти в $b$, игрок $1$ остаётся в $b$, и максимальный бесконечно часто встречающийся приоритет равен $1$. Следовательно, $W_0=\{a,c\}$, а $W_1=\{b\}$.
+\end{example}
+
+\section{Аттракторы}
+\begin{definition}[Аттрактор]
+Для игрока $i$ и целевого множества $F\subseteq V$ $i$-аттрактор $\Attr_i(G,F)$ --- это множество вершин, из которых игрок $i$ может принудительно достичь $F$. Он строится индуктивно:
+\[
+A_0=F,\qquad A_{k+1}=A_k\cup \Pre_i(A_k),
+\]
+где $\Pre_i(A_k)$ содержит вершины $V_i$, имеющие ребро в $A_k$, и вершины $V_{1-i}$, все рёбра которых ведут в $A_k$.
+\end{definition}
+
+Аттрактор вычисляется за линейное время $O(|V|+|E|)$ и является базовой подпрограммой большинства алгоритмов.
+
+\begin{example}[Вычисление аттрактора]
+Пусть $x,z\in V_0$, $y,t\in V_1$ и рёбра имеют вид $x\to y$, $y\to z$, $z\to t$, $t\to z$. Для цели $F=\{t\}$ уровни $1$-аттрактора выделены ниже (уровень $A_k$ обозначен цветом):
+\begin{center}
+\includegraphics[width=0.9\linewidth]{fig_brief_attractor.png}
+\end{center}
+\[
+A_0=\{t\},\qquad
+A_1=\{t,z\},\qquad
+A_2=\{t,z,y\},\qquad
+A_3=\{x,y,z,t\}.
+\]
+На первом шаге вершина $z$ добавляется, потому что все её исходящие рёбра ведут в $F$; на втором шаге добавляется $y$, так как игрок $1$ в своей вершине имеет ход в $z$; на третьем шаге добавляется $x$. Приоритеты в этом примере не важны: аттрактор зависит только от арены.
+\end{example}
+
+\section{Алгоритм Зелонки}
+\begin{algorithm}[Рекурсивный алгоритм Зелонки]
+Пусть $d=\max\prio(V)$ и $i=d\bmod 2$ --- игрок, для которого приоритет $d$ благоприятен. Положим $U=\{v\mid \prio(v)=d\}$ и $A=\Attr_i(G,U)$. Рекурсивно решим игру на $G'=G\setminus A$. Если выигрышная область противника $1-i$ в $G'$ пуста, то $W_i=V$. Иначе пусть $B=\Attr_{1-i}(G,W_{1-i}(G'))$ и решим игру на $G\setminus B$; тогда $W_{1-i}(G)=B\cup W_{1-i}(G\setminus B)$.
+\end{algorithm}
+
+\begin{proposition}[Свойства]
+Алгоритм корректен и возвращает позиционные стратегии. Его худшее время экспоненциально, однако на практике он часто очень быстр; известны квазиполиномиальные модификации.
+\end{proposition}
+
+\begin{example}[Рекурсия Зелонки]
+Рассмотрим арену: $v_1\in V_0$ с приоритетом $2$, $v_2\in V_1$ с приоритетом $1$, $v_3\in V_0$ с приоритетом $0$, $v_4\in V_1$ с приоритетом $3$; рёбра: $v_1\to v_2,v_3$, $v_2\to v_1,v_4$, $v_3\to v_3,v_1$, $v_4\to v_2,v_3$.
+\begin{center}
+\includegraphics[width=0.8\linewidth]{fig_zielonka.png}
+\end{center}
+Максимальный приоритет $d=3$ нечётен, поэтому $i=1$, $U=\{v_4\}$ и $A=\Attr_1(U)=\{v_2,v_4\}$ (оранжевый цвет). В подигре на $\{v_1,v_3\}$ игрок $0$ выигрывает обе вершины, поэтому $B=\Attr_0(\{v_1,v_3\})=\{v_1,v_3\}$ (зелёный цвет). Итог: $W_0=\{v_1,v_3\}$, $W_1=\{v_2,v_4\}$.
+\end{example}
+
+\section{Более сложный алгоритм: малые прогресс-меры}
+\begin{definition}[Прогресс-мера Юрдзиньского]
+Для нечётных приоритетов $1,3,\ldots,d$ вводится векторная мера $\mu:V\to M\cup\{\top\}$, где $M$ --- конечное произведение диапазонов, ограниченных числом вершин соответствующего нечётного приоритета. На ребре $(v,w)$ требуется прогресс: если $\prio(v)$ чётен, то $\mu(v)\succeq_{\prio(v)}\mu(w)$; если нечётен, то $\mu(v)\succ_{\prio(v)}\mu(w)$, при условии $\mu(v)\neq\top$.
+\end{definition}
+
+\begin{theorem}[Корректность]
+Вершина выигрывается игроком $1$, если её значение может быть поднято до $\top$ в наименьшей неподвижной точке системы прогресс-подъёмов; остальные вершины выигрываются игроком $0$. Алгоритм работает за время $O(dm\,(n/\lfloor d/2\rfloor)^{\lfloor d/2\rfloor})$ и использует малую полиномиальную память.
+\end{theorem}
+
+\begin{example}[Подъём малой прогресс-меры]
+Пусть единственный нечётный приоритет равен $1$ и $M=\{0,1,\top\}$. Рассмотрим вершину $a\in V_0$ приоритета $2$ с петлёй $a\to a$ и вершину $b\in V_1$ приоритета $1$ с ребром $b\to a$:
+\begin{center}
+\includegraphics[width=0.8\linewidth]{fig_progress.png}
+\end{center}
+Из начальной меры $\mu(a)=\mu(b)=0$ вершина $a$ не требует изменений, а для $b$ нужно строгое неравенство $\mu(b)\succ_1\mu(a)$; поэтому $\mu(b)$ поднимается до $1$, после чего система стабилизируется. Обе вершины попадают в $W_0$. Если вместо ребра $b\to a$ добавить петлю $b\to b$, то неравенство $\mu(b)\succ_1\mu(b)$ невозможно в конечном $M$, и $b$ получает значение $\top$, то есть становится выигрышной для игрока $1$.
+\end{example}
+
+\begin{remark}[Альтернатива из лекции~8]
+Материалы лекции~8 излагают другой квазиполиномиальный подход: сигнатуры со значениями на нечётных приоритетах, потенциальная игра с мерами из универсального упорядоченного дерева и сведение к игре безопасности. Игрок $0$ выигрывает исходную игру тогда и только тогда, когда выигрывает соответствующую потенциальную игру; ограниченное универсальное дерево даёт квазиполиномиальный размер задачи \cite{alg_slides}.
+\end{remark}
+
+\begin{remark}[Сжатые прогресс-меры]
+В работе Jurdzi\'nski и Lazi\'c обычные векторные прогресс-меры заменяются сжатыми: значения кодируются упорядоченными двоичными строками, а суммарная длина кода на пути ограничена $\lceil\log_2\eta\rceil$, где $\eta$ --- число вершин с нечётным приоритетом. Это сохраняет корректность алгоритма подъёма, но снижает число возможных значений с порядка $n^{d/2}$ до порядка $n^{\log_2 d}$. Итог: квазиполиномиальное время и квазилинейная память $O(n\log n\log d)$ \cite{jurdzinski_lacic}.
+\end{remark}
+
+\section{Связь с автоматами и логикой}
+Из первой главы \emph{An Automata Toolbox} берётся базовый аппарат конечных автоматов: алфавит $\Sigma$, язык $L\subseteq\Sigma^*$, детерминированные и недетерминированные автоматы, регулярные языки и их замкнутость под основными операциями. Там же разбираются полулинейные множества в $\mathbb N^d$ и арифметика Пресбургера; образ Париха регулярного языка полулинеен. Это простой вариант общей схемы: логическое или автоматное описание превращается в эффективный алгоритм на конечном графе.
+
+Для бесконечных слов конечный автомат заменяется $\omega$-автоматом: условие ``завершиться в принимающем состоянии'' заменяется условием чётности на бесконечном пути. Чётный автомат на бесконечном дереве задаёт игру принятия: игрок $0$ выбирает переход автомата, игрок $1$ --- направление в дереве, а условие чётности автомата становится условием выигрыша. Поэтому проверка принятия сводится к решению игры чётности.
+
+Игры чётности --- комбинаторное ядро теории $\omega$-регулярных языков, автомата на бесконечных деревьях, $\mu$-исчисления и монадической логики второго порядка. Проверка непустоты чётного автомата и модельная проверка $\mu$-исчисления сводятся к решению игр чётности.
+
+\begin{thebibliography}{9}
+\bibitem{toolbox} M.~Boja\'nczyk, W.~Czerwi\'nski. \emph{An Automata Toolbox}. 2018/online version.
+\bibitem{zielonka} W.~Zielonka. Infinite games on finitely coloured graphs with applications to automata on infinite trees. \emph{TCS}, 200(1--2):135--183, 1998.
+\bibitem{ong} C.-H.~L.~Ong. \emph{Automata, Logic and Games}. Lecture notes, University of Oxford.
+\bibitem{jurdzinski} M.~Jurdzi\'nski. Small Progress Measures for Solving Parity Games. \emph{STACS 2000}, LNCS 1770, 290--301, 2000.
+\bibitem{jurdzinski_lacic} M.~Jurdzi\'nski, R.~Lazi\'c. Succinct Progress Measures for Solving Parity Games. \emph{arXiv:1702.05051v3}, 2018.
+\bibitem{alg} E.~Gr\"adel, W.~Thomas, T.~Wilke, editors. \emph{Automata, Logics, and Infinite Games}. LNCS 2500. Springer, 2002.
+\bibitem{alg_slides} Лекция 8 курса \emph{Algorithms for solving parity games}. Слайды Slajdomat, MIM UW. \url{https://www.mimuw.edu.pl/~bojan/slides/slajdomat/alg-course/08._Algorithms_for_solving_parity_games/?step=1}; все шаги перечислены в \url{sources/alg_course_08_parity_games_slides/steps.md}.
+\end{thebibliography}
+
+\end{document}

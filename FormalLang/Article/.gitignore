@@ -1,0 +1,10 @@
+build/*.aux
+build/*.log
+build/*.out
+build/*.toc
+build/logs/
+animations/.venv/
+animations/media/
+.DS_Store
+__pycache__/
+*.pyc

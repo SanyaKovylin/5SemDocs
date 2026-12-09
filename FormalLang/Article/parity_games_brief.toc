@@ -1,7 +1,0 @@
-\babel@toc {russian}{}\relax 
-\contentsline {section}{\numberline {1}Назначение и источники}{1}{section.1}%
-\contentsline {section}{\numberline {2}Базовые определения}{1}{section.2}%
-\contentsline {section}{\numberline {3}Аттракторы}{2}{section.3}%
-\contentsline {section}{\numberline {4}Алгоритм Зелонки}{3}{section.4}%
-\contentsline {section}{\numberline {5}Более сложный алгоритм: малые прогресс-меры}{3}{section.5}%
-\contentsline {section}{\numberline {6}Связь с автоматами и логикой}{4}{section.6}%

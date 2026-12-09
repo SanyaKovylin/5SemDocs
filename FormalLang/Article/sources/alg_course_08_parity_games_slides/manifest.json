@@ -1,0 +1,1994 @@
+{
+  "version": 0.921,
+  "presentation": "08. Algorithms for solving parity games",
+  "slideDict": {
+    "new_slide": "new_slide",
+    "guess_a_strategy": "guess_a_strategy",
+    "check_all_paths": "check_all_paths",
+    "quasi-polynomial": "quasi-polynomial",
+    "safety_games": "safety_games",
+    "linear_time_algorithnm": "linear_time_algorithnm",
+    "signatures": "signatures",
+    "signature_example2": "signature_example",
+    "signature_example": "signature_consistency",
+    "signature_paths": "signature_paths",
+    "potentials": "potentials",
+    "signatures_proof": "signatures_proof",
+    "signatures_proof_detailed": "signatures_proof_detailed",
+    "signatures_proof_detailed,_2": "signatures_proof_detailed,_2",
+    "d_half": "d_half",
+    "signature_safety_game": "signature_safety_game",
+    "quasi-polynomial_signatures": "quasi-polynomial_signatures",
+    "potential_trees": "potential_trees",
+    "isomorphic_trees": "isomorphic_trees",
+    "universal_trees": "universal_trees",
+    "small_universal_tree": "small_universal_tree",
+    "embeds_all_trees": "embeds_all_trees",
+    "size_of_universal_tree": "size_of_universal_tree"
+  },
+  "tree": {
+    "type": "child",
+    "name": "new slide",
+    "id": "new_slide",
+    "merged": false,
+    "children": [
+      {
+        "type": "show",
+        "id": "Input._A_finite_parity_game",
+        "name": "Input. A finite parity game",
+        "merged": false,
+        "keywords": [
+          "Input. A finite parity game",
+          "Question. Does ∃ win?"
+        ],
+        "eventId": "6",
+        "disabled": false
+      },
+      {
+        "type": "show",
+        "id": "NP__E2_88_A9_coNP",
+        "name": "NP ∩ coNP",
+        "merged": false,
+        "keywords": [
+          "NP ∩ coNP"
+        ],
+        "eventId": "5",
+        "disabled": false
+      },
+      {
+        "type": "child",
+        "name": "guess a strategy",
+        "id": "guess_a_strategy",
+        "merged": false,
+        "children": [
+          {
+            "type": "show",
+            "id": "The_problem__E2_80_9Cdoes__E2_88_83_win_the_game_E2_80_9D_is_in_NP.",
+            "name": "The problem “does ∃ win the game” is in NP.",
+            "merged": false,
+            "keywords": [
+              "The problem “does ∃ win the game” is in NP."
+            ],
+            "eventId": "14",
+            "disabled": false
+          },
+          {
+            "type": "show",
+            "id": "and_hence_also_in_coNP,_by_looking_at__E2_88_80",
+            "name": "and hence also in coNP, by looking at ∀",
+            "merged": false,
+            "keywords": [
+              "and hence also in coNP, by looking at ∀"
+            ],
+            "eventId": "15",
+            "disabled": false
+          },
+          {
+            "type": "show",
+            "id": "Algorithm",
+            "name": "Algorithm",
+            "merged": false,
+            "keywords": [
+              "Algorithm"
+            ],
+            "eventId": "13",
+            "disabled": false
+          },
+          {
+            "type": "show",
+            "id": "guess_a_memoryless_strategy_for_player__E2_88_83",
+            "name": "guess a memoryless strategy for player ∃",
+            "merged": false,
+            "keywords": [
+              "guess a memoryless strategy for player ∃"
+            ],
+            "eventId": "12",
+            "disabled": false
+          },
+          {
+            "type": "show",
+            "id": "_E2_88_83",
+            "name": "the arena",
+            "merged": false,
+            "keywords": [
+              "∃",
+              "∀",
+              "3",
+              "2",
+              "1",
+              "the arena"
+            ],
+            "eventId": "8",
+            "disabled": false
+          },
+          {
+            "type": "show",
+            "id": "Group_33",
+            "name": "2",
+            "merged": true,
+            "keywords": [
+              "2",
+              "1",
+              "3"
+            ],
+            "eventId": "9",
+            "disabled": false
+          },
+          {
+            "type": "hide",
+            "id": "Group_33",
+            "name": "2",
+            "merged": false,
+            "keywords": [
+              "2"
+            ],
+            "eventId": "10",
+            "disabled": false
+          },
+          {
+            "type": "show",
+            "id": "2._check_that_all_paths_satisfy_the_parity_condition",
+            "name": "2. check that all paths satisfy the parity condition",
+            "merged": false,
+            "keywords": [
+              "2. check that all paths satisfy the parity condition"
+            ],
+            "eventId": "16",
+            "disabled": false
+          },
+          {
+            "type": "child",
+            "name": "check all paths",
+            "id": "check_all_paths",
+            "merged": false,
+            "children": [
+              {
+                "type": "show",
+                "id": "Some_path_violates_the_parity_condition_if_and_only_if_there_is_some_edge_e_such_that_",
+                "name": "Some path violates the parity condition if and only if there is some edge such that:",
+                "merged": false,
+                "keywords": [
+                  "Some path violates the parity condition if and only if there is some edge such that:"
+                ],
+                "eventId": "10",
+                "disabled": false
+              },
+              {
+                "type": "show",
+                "id": "the_source_position_of_the_edge_is_reachable;_and",
+                "name": "the source position of the edge is reachable; and",
+                "merged": false,
+                "keywords": [
+                  "the source position of the edge is reachable; and"
+                ],
+                "eventId": "11",
+                "disabled": false
+              },
+              {
+                "type": "show",
+                "id": "the_edge_has_odd_priority,_say_i,_and_there_is_a_path_from_the_target_of_the_edge_back_to_its_source_that_uses_only_priority__E2_89_A4_i.",
+                "name": "the edge has odd priority, say i, and there is a path from the target of the edge back to its source that uses only priority ≤ i.",
+                "merged": false,
+                "keywords": [
+                  "the edge has odd priority, say i, and there is a path from the target of the edge back to its source that uses only priority ≤ i."
+                ],
+                "eventId": "12",
+                "disabled": false
+              },
+              {
+                "type": "show",
+                "id": "Text",
+                "name": "The existence of such an edge can be checked in polynomial time.",
+                "merged": false,
+                "keywords": [
+                  "The existence of such an edge can be checked in polynomial time."
+                ],
+                "eventId": "13",
+                "disabled": false
+              }
+            ],
+            "keywords": [
+              "check all paths"
+            ],
+            "eventId": "11"
+          }
+        ],
+        "keywords": [
+          "guess a strategy"
+        ],
+        "eventId": "2"
+      },
+      {
+        "type": "show",
+        "id": "Not_many_problems_in_NP__E2_88_A9_coNP_are_not_known_to_be_in_P._Integer_factoring_is_another.",
+        "name": "Not many problems in NP ∩ coNP are not known to be in P. Integer factoring is another.",
+        "merged": false,
+        "keywords": [
+          "Not many problems in NP ∩ coNP are not known to be in P. Integer factoring is another."
+        ],
+        "eventId": "4",
+        "disabled": false
+      },
+      {
+        "type": "hide",
+        "id": "Not_many_problems_in_NP__E2_88_A9_coNP_are_not_known_to_be_in_P._Integer_factoring_is_another.",
+        "name": "Not many problems in NP ∩ coNP are not known to be in P. Integer factoring is another.",
+        "merged": false,
+        "keywords": [
+          "Not many problems in NP ∩ coNP are not known to be in P. Integer factoring is another."
+        ],
+        "eventId": "9",
+        "disabled": false
+      },
+      {
+        "type": "show",
+        "id": "A_quasi-polynomial_algorithm",
+        "name": "A quasi-polynomial algorithm",
+        "merged": false,
+        "keywords": [
+          "A quasi-polynomial algorithm"
+        ],
+        "eventId": "8",
+        "disabled": false
+      },
+      {
+        "type": "child",
+        "name": "quasi-polynomial",
+        "id": "quasi-polynomial",
+        "merged": false,
+        "children": [
+          {
+            "type": "show",
+            "id": "Safety_games_in_linear_time",
+            "name": "Safety games in linear time",
+            "merged": false,
+            "keywords": [
+              "Safety games in linear time"
+            ],
+            "eventId": "9",
+            "disabled": false
+          },
+          {
+            "type": "show",
+            "id": "Text",
+            "name": "Two algorithms based on signatures",
+            "merged": false,
+            "keywords": [
+              "Two algorithms based on signatures"
+            ],
+            "eventId": "13",
+            "disabled": false
+          },
+          {
+            "type": "child",
+            "name": "safety games",
+            "id": "safety_games",
+            "merged": false,
+            "children": [
+              {
+                "type": "show",
+                "id": "A_safety_game_is_a_parity_game_where_there_is_only_one_allowed_priority,_namely_2.",
+                "name": "A safety game is a parity game where there is only one allowed priority, namely 2.",
+                "merged": false,
+                "keywords": [
+                  "A safety game is a parity game where there is only one allowed priority, namely 2."
+                ],
+                "eventId": "1",
+                "disabled": false
+              },
+              {
+                "type": "show",
+                "id": "The_only_way__E2_88_80_can_win_is_by_cornering__E2_88_83_into_a_dead_end.",
+                "name": "The only way ∀ can win is by cornering ∃ into a dead end.",
+                "merged": false,
+                "keywords": [
+                  "The only way ∀ can win is by cornering ∃ into a dead end."
+                ],
+                "eventId": "2",
+                "disabled": false
+              },
+              {
+                "type": "show",
+                "id": "Algorithm._Mark_positions_where__E2_88_80_wins.",
+                "name": "Algorithm. Mark positions where ∀ wins.",
+                "merged": false,
+                "keywords": [
+                  "Algorithm. Mark positions where ∀ wins."
+                ],
+                "eventId": "3",
+                "disabled": false
+              },
+              {
+                "type": "show",
+                "id": "In_each_step,_mark_a_position_if__it_is_controlled_by__E2_88_80_and_some_outgoing_edge_leads_to_an_already_marked_position;_or_it_is_controlled_by__E2_88_83_and_all_outgoing_edges_lead_to_already_marked_positions.",
+                "name": "In each step, mark a position if: it is controlled by ∀ and some outgoing edge leads to an already marked position; or it is controlled by ∃ and all outgoing edges lead to already marked positions.",
+                "merged": false,
+                "keywords": [
+                  "In each step, mark a position if: it is controlled by ∀ and some outgoing edge leads to an already marked position; or it is controlled by ∃ and all outgoing edges lead to already marked positions."
+                ],
+                "eventId": "4",
+                "disabled": false
+              },
+              {
+                "type": "show",
+                "id": "At_some_point,_no_new_positions_are_marked.",
+                "name": "At some point, no new positions are marked.",
+                "merged": false,
+                "keywords": [
+                  "At some point, no new positions are marked."
+                ],
+                "eventId": "5",
+                "disabled": false
+              },
+              {
+                "type": "show",
+                "id": "_E2_88_80_wins_in_the_marked_positions,__E2_88_83_wins_in_the_others.",
+                "name": "∀ wins in the marked positions, ∃ wins in the others.",
+                "merged": false,
+                "keywords": [
+                  "∀ wins in the marked positions, ∃ wins in the others."
+                ],
+                "eventId": "6",
+                "disabled": false
+              },
+              {
+                "type": "show",
+                "id": "This_can_be_implemented_in_time_O(number_of_edges).",
+                "name": "This can be implemented in time O(number of edges).",
+                "merged": false,
+                "keywords": [
+                  "This can be implemented in time O(number of edges)."
+                ],
+                "eventId": "7",
+                "disabled": false
+              },
+              {
+                "type": "child",
+                "name": "linear time algorithnm",
+                "id": "linear_time_algorithnm",
+                "merged": false,
+                "children": [
+                  {
+                    "type": "show",
+                    "id": "Group_692",
+                    "name": "∃",
+                    "merged": false,
+                    "keywords": [
+                      "∃",
+                      "∀"
+                    ],
+                    "eventId": "7",
+                    "disabled": false
+                  },
+                  {
+                    "type": "show",
+                    "id": "Group_69",
+                    "name": "∀",
+                    "merged": true,
+                    "keywords": [
+                      "∀"
+                    ],
+                    "eventId": "8",
+                    "disabled": false
+                  },
+                  {
+                    "type": "show",
+                    "id": "Vector_1",
+                    "name": "Vector 1",
+                    "merged": true,
+                    "keywords": [
+                      "Vector 1"
+                    ],
+                    "eventId": "9",
+                    "disabled": false
+                  },
+                  {
+                    "type": "show",
+                    "id": "_E2_88_83",
+                    "name": "∃",
+                    "merged": true,
+                    "keywords": [
+                      "∃"
+                    ],
+                    "eventId": "10",
+                    "disabled": false
+                  },
+                  {
+                    "type": "show",
+                    "id": "Line_47",
+                    "name": "Line 47",
+                    "merged": true,
+                    "keywords": [
+                      "Line 47"
+                    ],
+                    "eventId": "11",
+                    "disabled": false
+                  },
+                  {
+                    "type": "hide",
+                    "id": "_E2_88_83",
+                    "name": "∃",
+                    "merged": false,
+                    "keywords": [
+                      "∃"
+                    ],
+                    "eventId": "2",
+                    "disabled": false
+                  },
+                  {
+                    "type": "hide",
+                    "id": "Line_47",
+                    "name": "Line 47",
+                    "merged": false,
+                    "keywords": [
+                      "Line 47"
+                    ],
+                    "eventId": "3",
+                    "disabled": false
+                  },
+                  {
+                    "type": "hide",
+                    "id": "Group_69",
+                    "name": "∀",
+                    "merged": false,
+                    "keywords": [
+                      "∀"
+                    ],
+                    "eventId": "6",
+                    "disabled": false
+                  },
+                  {
+                    "type": "hide",
+                    "id": "Vector_1",
+                    "name": "Vector 1",
+                    "merged": false,
+                    "keywords": [
+                      "Vector 1"
+                    ],
+                    "eventId": "5",
+                    "disabled": false
+                  },
+                  {
+                    "type": "show",
+                    "id": "remove_all__E2_88_83_positions_that_are_dead_ends",
+                    "name": "remove all ∃ positions that are dead ends",
+                    "merged": false,
+                    "keywords": [
+                      "remove all ∃ positions that are dead ends"
+                    ],
+                    "eventId": "12",
+                    "disabled": false
+                  },
+                  {
+                    "type": "show",
+                    "id": "while_there_is_some_dangling_edge",
+                    "name": "while there is some dangling edge",
+                    "merged": false,
+                    "keywords": [
+                      "while there is some dangling edge"
+                    ],
+                    "eventId": "13",
+                    "disabled": false
+                  },
+                  {
+                    "type": "show",
+                    "id": "take_some_dangling_edge_e",
+                    "name": "take some dangling edge e",
+                    "merged": false,
+                    "keywords": [
+                      "take some dangling edge e"
+                    ],
+                    "eventId": "14",
+                    "disabled": false
+                  },
+                  {
+                    "type": "show",
+                    "id": "remove_e",
+                    "name": "remove e",
+                    "merged": false,
+                    "keywords": [
+                      "remove e"
+                    ],
+                    "eventId": "15",
+                    "disabled": false
+                  },
+                  {
+                    "type": "show",
+                    "id": "if_(source_of_e_is_owned_by__E2_88_80)_then",
+                    "name": "if (source of e is owned by ∀) then",
+                    "merged": false,
+                    "keywords": [
+                      "if (source of e is owned by ∀) then"
+                    ],
+                    "eventId": "16",
+                    "disabled": false
+                  },
+                  {
+                    "type": "show",
+                    "id": "remove_source_of_e_and_its_outgoing_edges",
+                    "name": "remove source of e and its outgoing edges",
+                    "merged": false,
+                    "keywords": [
+                      "remove source of e and its outgoing edges"
+                    ],
+                    "eventId": "17",
+                    "disabled": false
+                  },
+                  {
+                    "type": "show",
+                    "id": "if_(source_of_e_is_owned_by__E2_88_83_and_is_a_dead_end)_then",
+                    "name": "if (source of e is owned by ∃ and is a dead end) then",
+                    "merged": false,
+                    "keywords": [
+                      "if (source of e is owned by ∃ and is a dead end) then"
+                    ],
+                    "eventId": "18",
+                    "disabled": false
+                  },
+                  {
+                    "type": "show",
+                    "id": "remove_source_of_e_and_its_outgoing_edges2",
+                    "name": "remove source of e and its outgoing edges",
+                    "merged": false,
+                    "keywords": [
+                      "remove source of e and its outgoing edges"
+                    ],
+                    "eventId": "19",
+                    "disabled": false
+                  },
+                  {
+                    "type": "show",
+                    "id": "To_implement_in_time_O(number_of_edges)_we_keep_the_set_of_dangling_edges,_and_we_store_for_every_position_the_number_of_outgoing_edges_(including_dangling_edges).",
+                    "name": "To implement in time O(number of edges) we keep the set of dangling edges, and we store for every position the number of outgoing edges (including dangling edges).",
+                    "merged": false,
+                    "keywords": [
+                      "To implement in time O(number of edges) we keep the set of dangling edges, and we store for every position the number of outgoing edges (including dangling edges)."
+                    ],
+                    "eventId": "20",
+                    "disabled": false
+                  }
+                ],
+                "keywords": [
+                  "linear time algorithnm"
+                ],
+                "eventId": "8"
+              }
+            ],
+            "keywords": [
+              "safety games"
+            ],
+            "eventId": "2"
+          },
+          {
+            "type": "show",
+            "id": "Signatures2",
+            "name": "Signatures",
+            "merged": false,
+            "keywords": [
+              "Signatures"
+            ],
+            "eventId": "7",
+            "disabled": false
+          },
+          {
+            "type": "show",
+            "id": "Group_64",
+            "name": "Parity games in time",
+            "merged": false,
+            "keywords": [
+              "Parity games in time"
+            ],
+            "eventId": "14",
+            "disabled": false
+          },
+          {
+            "type": "show",
+            "id": "Parity_games_in_time2",
+            "name": "Parity games in time",
+            "merged": false,
+            "keywords": [
+              "Parity games in time",
+              "quasi-polynomial"
+            ],
+            "eventId": "12",
+            "disabled": false
+          },
+          {
+            "type": "show",
+            "id": "First_quasi-polynomial_algorithm_was_Calude_et_al_2017,_this_lecture_uses_Jurdzi_C5_84ski_&_Lazi_C4_87_2017.",
+            "name": "First quasi-polynomial algorithm was Calude et al 2017, this lecture uses Jurdziński & Lazić 2017.",
+            "merged": false,
+            "keywords": [
+              "First quasi-polynomial algorithm was Calude et al 2017, this lecture uses Jurdziński & Lazić 2017."
+            ],
+            "eventId": "15",
+            "disabled": false
+          },
+          {
+            "type": "child",
+            "name": "signatures",
+            "id": "signatures",
+            "merged": false,
+            "children": [
+              {
+                "type": "show",
+                "id": "Consider_a_parity_game_without_an_initial_position.",
+                "name": "Consider a parity game without an initial position.",
+                "merged": false,
+                "keywords": [
+                  "Consider a parity game without an initial position."
+                ],
+                "eventId": "4",
+                "disabled": false
+              },
+              {
+                "type": "show",
+                "id": "the_witnesses_a_victory_for__E2_88_83_in_the_following_way.",
+                "name": "the witnesses a victory for ∃ in the following way.",
+                "merged": false,
+                "keywords": [
+                  "A signature for player ∃ is a partial function",
+                  "sig : positions → {0, 1, ...}odd",
+                  "odd priorities in the game",
+                  "the witnesses a victory for ∃ in the following way."
+                ],
+                "eventId": "5",
+                "disabled": false
+              },
+              {
+                "type": "child",
+                "name": "signature example",
+                "id": "signature_example2",
+                "merged": false,
+                "children": [
+                  {
+                    "type": "show",
+                    "id": "_E2_88_83",
+                    "name": "∃",
+                    "merged": false,
+                    "keywords": [
+                      "∃",
+                      "∀",
+                      "3",
+                      "2",
+                      "1"
+                    ],
+                    "eventId": "3",
+                    "disabled": false
+                  },
+                  {
+                    "type": "show",
+                    "id": "in_this_region,__E2_88_83_wins_by_going_north-east",
+                    "name": "in this region, ∃ wins by going north-east",
+                    "merged": false,
+                    "keywords": [
+                      "in this region, ∃ wins by going north-east"
+                    ],
+                    "eventId": "2",
+                    "disabled": false
+                  },
+                  {
+                    "type": "show",
+                    "id": "The_odd_priorities_are__7B1,_3_7D,_and_hence_a_signature_has__7B1,_3_7D__E2_86_92_ordinals",
+                    "name": "The odd priorities are {1, 3}, and hence a signature has {1, 3} → ordinals",
+                    "merged": false,
+                    "keywords": [
+                      "The odd priorities are {1, 3}, and hence a signature has {1, 3} → ordinals"
+                    ],
+                    "eventId": "1",
+                    "disabled": false
+                  },
+                  {
+                    "type": "show",
+                    "id": "3__0_1__1",
+                    "name": "3: 0 1: 1",
+                    "merged": false,
+                    "keywords": [
+                      "3: 0 1: 1",
+                      "3: 1 1: 0",
+                      "3: 0 1: 0"
+                    ],
+                    "eventId": "4",
+                    "disabled": false
+                  }
+                ],
+                "keywords": [
+                  "signature example"
+                ],
+                "eventId": "3"
+              },
+              {
+                "type": "show",
+                "id": "If_the_signature_is_defined_in_a_position_v_then",
+                "name": "If the signature is defined in a position v then",
+                "merged": false,
+                "keywords": [
+                  "If the signature is defined in a position v then"
+                ],
+                "eventId": "6",
+                "disabled": false
+              },
+              {
+                "type": "show",
+                "id": "when_v_is_controlled_by__E2_88_83",
+                "name": "when v is controlled by ∃",
+                "merged": false,
+                "keywords": [
+                  "some",
+                  "every",
+                  "when v is controlled by ∃",
+                  "when v is controlled by ∀"
+                ],
+                "eventId": "7",
+                "disabled": false
+              },
+              {
+                "type": "show",
+                "id": "outgoing_edge_is_consistent_with_the_signature.",
+                "name": "outgoing edge is consistent with the signature.",
+                "merged": false,
+                "keywords": [
+                  "outgoing edge is consistent with the signature."
+                ],
+                "eventId": "8",
+                "disabled": false
+              },
+              {
+                "type": "child",
+                "name": "signature consistency",
+                "id": "signature_example",
+                "merged": false,
+                "children": [
+                  {
+                    "type": "show",
+                    "id": "An_edge_with_priority_i_is_consistent_with_a_signature_if_the_signature_is_defined_on_both_endpoints,_and_",
+                    "name": "An edge with priority i is consistent with a signature if the signature is defined on both endpoints, and:",
+                    "merged": false,
+                    "keywords": [
+                      "An edge with priority i is consistent with a signature if the signature is defined on both endpoints, and:"
+                    ],
+                    "eventId": "1",
+                    "disabled": false
+                  },
+                  {
+                    "type": "show",
+                    "id": "If_i_is_odd,_then_signature_must_strictly_decrease_lexicographically,_when_restricted_to_coordinates__E2_89_A5_i.",
+                    "name": "If i is odd, then signature must strictly decrease lexicographically, when restricted to coordinates ≥ i.",
+                    "merged": false,
+                    "keywords": [
+                      "If i is odd, then signature must strictly decrease lexicographically, when restricted to coordinates ≥ i."
+                    ],
+                    "eventId": "2",
+                    "disabled": false
+                  },
+                  {
+                    "type": "show",
+                    "id": "5__3_3__100_1__6",
+                    "name": "5: 3 3: 100 1: 6",
+                    "merged": false,
+                    "keywords": [
+                      "5: 4 3: 9 1: 7",
+                      "5: 3 3: 100 1: 6",
+                      "5"
+                    ],
+                    "eventId": "3",
+                    "disabled": false
+                  },
+                  {
+                    "type": "show",
+                    "id": "5__4_3__9_1__7",
+                    "name": "5: 4 3: 9 1: 7",
+                    "merged": false,
+                    "keywords": [
+                      "5: 4 3: 9 1: 7",
+                      "5: 4 3: 7 1: 5",
+                      "3"
+                    ],
+                    "eventId": "4",
+                    "disabled": false
+                  },
+                  {
+                    "type": "show",
+                    "id": "If_i_is_odd,_then_signature_must_stay_equal_or_decrease_lexicographically,_when_restricted_to_coordinates__E2_89_A5_i.",
+                    "name": "If i is odd, then signature must stay equal or decrease lexicographically, when restricted to coordinates ≥ i.",
+                    "merged": false,
+                    "keywords": [
+                      "If i is odd, then signature must stay equal or decrease lexicographically, when restricted to coordinates ≥ i."
+                    ],
+                    "eventId": "5",
+                    "disabled": false
+                  },
+                  {
+                    "type": "show",
+                    "id": "5__7_3__100_1__6",
+                    "name": "5: 7 3: 100 1: 6",
+                    "merged": false,
+                    "keywords": [
+                      "5: 7 3: 9 1: 7",
+                      "5: 7 3: 100 1: 6",
+                      "4"
+                    ],
+                    "eventId": "6",
+                    "disabled": false
+                  },
+                  {
+                    "type": "show",
+                    "id": "5__7_3__9_1__100",
+                    "name": "5: 7 3: 9 1: 100",
+                    "merged": false,
+                    "keywords": [
+                      "5: 7 3: 9 1: 7",
+                      "5: 7 3: 9 1: 100",
+                      "2"
+                    ],
+                    "eventId": "7",
+                    "disabled": false
+                  }
+                ],
+                "keywords": [
+                  "signature consistency"
+                ],
+                "eventId": "1"
+              },
+              {
+                "type": "child",
+                "name": "signature paths",
+                "id": "signature_paths",
+                "merged": true,
+                "children": [
+                  {
+                    "type": "show",
+                    "id": "If_a_path_uses_only_edges_consistent_with_a_signature,_then_it_satisfies_the_parity_condition.",
+                    "name": "If a path uses only edges consistent with a signature, then it satisfies the parity condition.",
+                    "merged": false,
+                    "keywords": [
+                      "If a path uses only edges consistent with a signature, then it satisfies the parity condition."
+                    ],
+                    "eventId": "1",
+                    "disabled": false
+                  },
+                  {
+                    "type": "child",
+                    "name": "potentials",
+                    "id": "potentials",
+                    "merged": false,
+                    "children": [
+                      {
+                        "type": "show",
+                        "id": "5__6_3__6_1__10",
+                        "name": "5: 6 3: 6 1: 10",
+                        "merged": false,
+                        "keywords": [
+                          "5: 7 3: 2 1: 7",
+                          "5: 6 3: 6 1: 10",
+                          "5",
+                          "5: 6 3: 8 1: 7",
+                          "4",
+                          "5: 6 3: 7 1: 10",
+                          "3",
+                          "5: 6 3: 7 1: 12",
+                          "2",
+                          "5: 6 3: 9 1: 2",
+                          "5: 7 3: 9 1: 10"
+                        ],
+                        "eventId": "1",
+                        "disabled": false
+                      },
+                      {
+                        "type": "show",
+                        "id": "If_i_is_the_maximal_priority_seen_infinitely_often,_then",
+                        "name": "If i is the maximal priority seen infinitely often, then",
+                        "merged": false,
+                        "keywords": [
+                          "If i is the maximal priority seen infinitely often, then"
+                        ],
+                        "eventId": "2",
+                        "disabled": false
+                      },
+                      {
+                        "type": "show",
+                        "id": "from_some_point_on,_the_signature_will_stay_equal_or_decrease_on_coordinates__E2_89_A5_i.",
+                        "name": "from some point on, the signature will stay equal or decrease on coordinates ≥ i.",
+                        "merged": false,
+                        "keywords": [
+                          "from some point on, the signature will stay equal or decrease on coordinates ≥ i."
+                        ],
+                        "eventId": "3",
+                        "disabled": false
+                      },
+                      {
+                        "type": "show",
+                        "id": "Hence_i_cannot_be_odd,_since_it_would_have_to_decrease_infinitely_often.",
+                        "name": "Hence i cannot be odd, since it would have to decrease infinitely often.",
+                        "merged": false,
+                        "keywords": [
+                          "Hence i cannot be odd, since it would have to decrease infinitely often."
+                        ],
+                        "eventId": "4",
+                        "disabled": false
+                      }
+                    ],
+                    "keywords": [
+                      "potentials"
+                    ],
+                    "eventId": "4"
+                  }
+                ],
+                "keywords": [
+                  "signature paths"
+                ],
+                "eventId": "2"
+              },
+              {
+                "type": "show",
+                "id": "Lemma._Player__E2_88_83_wins_from_a_position_if_and_only_if_there_is_a_signature_that_is_defined_on_that_position.",
+                "name": "Lemma. Player ∃ wins from a position if and only if there is a signature that is defined on that position.",
+                "merged": false,
+                "keywords": [
+                  "Lemma. Player ∃ wins from a position if and only if there is a signature that is defined on that position."
+                ],
+                "eventId": "9",
+                "disabled": false
+              },
+              {
+                "type": "child",
+                "name": "signatures proof",
+                "id": "signatures_proof",
+                "merged": false,
+                "children": [
+                  {
+                    "type": "show",
+                    "id": "on_the_positions_where_the_signature_is_defined,__E2_88_83_has_a_strategy_that_ensures_creating_an_infinite_path_that_is_consistent_with_the_signature.",
+                    "name": "on the positions where the signature is defined, ∃ has a strategy that ensures creating an infinite path that is consistent with the signature.",
+                    "merged": false,
+                    "keywords": [
+                      "Proof. We have already shown signature ⇒ ∃ wins.",
+                      "on the positions where the signature is defined, ∃ has a strategy that ensures creating an infinite path that is consistent with the signature."
+                    ],
+                    "eventId": "2",
+                    "disabled": false
+                  },
+                  {
+                    "type": "show",
+                    "id": "Consider_the_harder_implication___E2_88_83_wins__E2_87_92_signature.",
+                    "name": "Consider the harder implication: ∃ wins ⇒ signature.",
+                    "merged": false,
+                    "keywords": [
+                      "Consider the harder implication: ∃ wins ⇒ signature."
+                    ],
+                    "eventId": "6",
+                    "disabled": false
+                  },
+                  {
+                    "type": "show",
+                    "id": "This_is_a_corollary_of_our_proof_of_memoryless_determinacy_of_parity_games.",
+                    "name": "This is a corollary of our proof of memoryless determinacy of parity games.",
+                    "merged": false,
+                    "keywords": [
+                      "This is a corollary of our proof of memoryless determinacy of parity games."
+                    ],
+                    "eventId": "3",
+                    "disabled": false
+                  },
+                  {
+                    "type": "show",
+                    "id": "That_same_proof_could_be_adapted_to_prove_",
+                    "name": "That same proof could be adapted to prove:",
+                    "merged": false,
+                    "keywords": [
+                      "That same proof could be adapted to prove:"
+                    ],
+                    "eventId": "4",
+                    "disabled": false
+                  },
+                  {
+                    "type": "show",
+                    "id": "_E2_9D_8A_for_every_parity_game,_there_is_a_signature_that_is_defined_on_all_positions_from_which__E2_88_83_can_win.",
+                    "name": "❊ for every parity game, there is a signature that is defined on all positions from which ∃ can win.",
+                    "merged": false,
+                    "keywords": [
+                      "❊ for every parity game, there is a signature that is defined on all positions from which ∃ can win."
+                    ],
+                    "eventId": "5",
+                    "disabled": false
+                  },
+                  {
+                    "type": "child",
+                    "name": "signatures proof detailed",
+                    "id": "signatures_proof_detailed",
+                    "merged": false,
+                    "children": [
+                      {
+                        "type": "show",
+                        "id": "Consider_a_parity_game_G.",
+                        "name": "Consider a parity game G.",
+                        "merged": false,
+                        "keywords": [
+                          "Consider a parity game G."
+                        ],
+                        "eventId": "2",
+                        "disabled": false
+                      },
+                      {
+                        "type": "show",
+                        "id": "Let_d_be_the_maximal_priority_(could_be_even_or_odd).",
+                        "name": "Let d be the maximal priority (could be even or odd).",
+                        "merged": false,
+                        "keywords": [
+                          "Let d be the maximal priority (could be even or odd)."
+                        ],
+                        "eventId": "3",
+                        "disabled": false
+                      },
+                      {
+                        "type": "show",
+                        "id": "For_number__CE_B1,_consider_the_following_game_G(_CE_B1).",
+                        "name": "For number α, consider the following game G(α).",
+                        "merged": false,
+                        "keywords": [
+                          "For number α, consider the following game G(α)."
+                        ],
+                        "eventId": "4",
+                        "disabled": false
+                      },
+                      {
+                        "type": "show",
+                        "id": "The_game_is_played_like_G,_except_that_it_stops_immediately_when_reaching_an_edge_of_priority_d_and_",
+                        "name": "The game is played like G, except that it stops immediately when reaching an edge of priority d and:",
+                        "merged": false,
+                        "keywords": [
+                          "The game is played like G, except that it stops immediately when reaching an edge of priority d and:"
+                        ],
+                        "eventId": "5",
+                        "disabled": false
+                      },
+                      {
+                        "type": "show",
+                        "id": "Case_when_d_is_even",
+                        "name": "Case when d is even",
+                        "merged": false,
+                        "keywords": [
+                          "Case when d is odd",
+                          "Case when d is even"
+                        ],
+                        "eventId": "6",
+                        "disabled": false
+                      },
+                      {
+                        "type": "show",
+                        "id": "Group_69",
+                        "name": "Player ∃ wins immediately if there is some β < α such that player ∃ wins G(β) from target position of e, otherwise opponent wins.",
+                        "merged": false,
+                        "keywords": [
+                          "Player ∃ wins immediately if there is some β < α such that player ∃ wins G(β) from target position of e, otherwise opponent wins.",
+                          "Player ∀ wins immediately if there is some β < α such that player ∀ wins G(β) from target position of e, otherwise opponent wins."
+                        ],
+                        "eventId": "8",
+                        "disabled": false
+                      },
+                      {
+                        "type": "show",
+                        "id": "Define_the_rank_of_a_position_to_be_the_smallest__CE_B1_such_that__E2_88_83_wins_G(_CE_B1)_from_that_position.",
+                        "name": "Define the rank of a position to be the smallest α such that ∃ wins G(α) from that position.",
+                        "merged": false,
+                        "keywords": [
+                          "Define the rank of a position to be the smallest α such that ∃ wins G(α) from that position.",
+                          "Define the rank of a position to be the smallest α such that ∀ wins G(α) from that position."
+                        ],
+                        "eventId": "7",
+                        "disabled": false
+                      },
+                      {
+                        "type": "show",
+                        "id": "Group_692",
+                        "name": "Player ∃ wins on positions of defined rank, by using the winning strategy of G(rank of current position).",
+                        "merged": false,
+                        "keywords": [
+                          "Player ∃ wins on positions of defined rank, by using the winning strategy of G(rank of current position).",
+                          "Player ∃ wins on positions v of undefined rank, by using the winning strategy of G(max)."
+                        ],
+                        "eventId": "9",
+                        "disabled": false
+                      },
+                      {
+                        "type": "child",
+                        "name": "signatures proof detailed, 2",
+                        "id": "signatures_proof_detailed,_2",
+                        "merged": false,
+                        "children": [
+                          {
+                            "type": "show",
+                            "id": "For_a_position_v_of_undefined_rank,_its_signature_G_is",
+                            "name": "For a position v of undefined rank, its signature G is",
+                            "merged": false,
+                            "keywords": [
+                              "For a position v of undefined rank, its signature G is",
+                              "(signature of position v in G(max))",
+                              "by induction assumption"
+                            ],
+                            "eventId": "4",
+                            "disabled": false
+                          },
+                          {
+                            "type": "show",
+                            "id": "Edges_are_consistent_with_this_signature__either_d_is_seen,_or_the_edge_is_consistent_in_the_game_G(max).",
+                            "name": "Edges are consistent with this signature: either d is seen, or the edge is consistent in the game G(max).",
+                            "merged": false,
+                            "keywords": [
+                              "Edges are consistent with this signature: either d is seen, or the edge is consistent in the game G(max)."
+                            ],
+                            "eventId": "3",
+                            "disabled": false
+                          },
+                          {
+                            "type": "show",
+                            "id": "For_a_position_v_of_defined_rank__CE_B1,_its_signature_in_G_is",
+                            "name": "For a position v of defined rank α, its signature in G is",
+                            "merged": false,
+                            "keywords": [
+                              "For a position v of defined rank α, its signature in G is",
+                              "(d : α, signature of position v in G(α))",
+                              "by induction assumption"
+                            ],
+                            "eventId": "2",
+                            "disabled": false
+                          },
+                          {
+                            "type": "show",
+                            "id": "Edges_are_consistent_with_this_signature__either_the_rank_decreases,_or_it_stays_the_same__CE_B1_and_the_edge_is_consistent_in_the_game_G(_CE_B1).",
+                            "name": "Edges are consistent with this signature: either the rank decreases, or it stays the same α and the edge is consistent in the game G(α).",
+                            "merged": false,
+                            "keywords": [
+                              "Edges are consistent with this signature: either the rank decreases, or it stays the same α and the edge is consistent in the game G(α)."
+                            ],
+                            "eventId": "1",
+                            "disabled": false
+                          }
+                        ],
+                        "keywords": [
+                          "signatures proof detailed, 2"
+                        ],
+                        "eventId": "1"
+                      }
+                    ],
+                    "keywords": [
+                      "signatures proof detailed"
+                    ],
+                    "eventId": "7"
+                  },
+                  {
+                    "type": "show",
+                    "id": "Furthermore,_if_the_game_has_n_positions,_then_the_signature_uses_numbers_at_most_n.",
+                    "name": "Furthermore, if the game has n positions, then the signature uses numbers at most n.",
+                    "merged": false,
+                    "keywords": [
+                      "Furthermore, if the game has n positions, then the signature uses numbers at most n."
+                    ],
+                    "eventId": "8",
+                    "disabled": false
+                  }
+                ],
+                "keywords": [
+                  "signatures proof"
+                ],
+                "eventId": "10"
+              }
+            ],
+            "keywords": [
+              "signatures"
+            ],
+            "eventId": "6"
+          },
+          {
+            "type": "child",
+            "name": "d half",
+            "id": "d_half",
+            "merged": false,
+            "children": [
+              {
+                "type": "show",
+                "id": "For_a_parity_game_G_with_positions_V,_a_signature_is_a_partial_function_of_type",
+                "name": "For a parity game G with positions V, a signature is a partial function of type",
+                "merged": false,
+                "keywords": [
+                  "For a parity game G with positions V, a signature is a partial function of type"
+                ],
+                "eventId": "2",
+                "disabled": false
+              },
+              {
+                "type": "show",
+                "id": "V__E2_86_92__7B1,_...,_n_7Dodd",
+                "name": "V → {1, ..., n}odd",
+                "merged": true,
+                "keywords": [
+                  "V → {1, ..., n}odd"
+                ],
+                "eventId": "4",
+                "disabled": false
+              },
+              {
+                "type": "show",
+                "id": "call_this_set__CE_A9,_its_elements_are_called_potentials",
+                "name": "call this set Ω, its elements are called potentials",
+                "merged": false,
+                "keywords": [
+                  "call this set Ω, its elements are called potentials"
+                ],
+                "eventId": "3",
+                "disabled": false
+              },
+              {
+                "type": "show",
+                "id": "Define_the_potential_game_to_be_the_following_safety_game_with_positions_V__C3_97__CE_A9.",
+                "name": "Define the potential game to be the following safety game with positions V × Ω.",
+                "merged": false,
+                "keywords": [
+                  "Define the potential game to be the following safety game with positions V × Ω."
+                ],
+                "eventId": "5",
+                "disabled": false
+              },
+              {
+                "type": "show",
+                "id": "Start_in_the_initial_position_v_of_G,_with__E2_88_83_choosing_a_potential__CF_83__E2_88_88__CE_A9.",
+                "name": "Start in the initial position v of G, with ∃ choosing a potential σ ∈ Ω.",
+                "merged": false,
+                "keywords": [
+                  "Start in the initial position v of G, with ∃ choosing a potential σ ∈ Ω."
+                ],
+                "eventId": "6",
+                "disabled": false
+              },
+              {
+                "type": "show",
+                "id": "2._The_player_who_owns_v_chooses_an_outgoing_edge_e.",
+                "name": "2. The player who owns v chooses an outgoing edge e.",
+                "merged": false,
+                "keywords": [
+                  "2. The player who owns v chooses an outgoing edge e."
+                ],
+                "eventId": "7",
+                "disabled": false
+              },
+              {
+                "type": "show",
+                "id": "3.__E2_88_83_chooses_a_new_potential__CF_83_E2_80_99__E2_88_88__CE_A9,_subject_to_consistency_of_(_CF_83,_priority_of_e,__CF_83_E2_80_99)",
+                "name": "3. ∃ chooses a new potential σ’ ∈ Ω, subject to consistency of (σ, priority of e, σ’)",
+                "merged": false,
+                "keywords": [
+                  "3. ∃ chooses a new potential σ’ ∈ Ω, subject to consistency of (σ, priority of e, σ’)"
+                ],
+                "eventId": "8",
+                "disabled": false
+              },
+              {
+                "type": "show",
+                "id": "4._Current_position_is_updated_to_(target_of_e,__CF_83_E2_80_99),_goto_step_2.",
+                "name": "4. Current position is updated to (target of e, σ’), goto step 2.",
+                "merged": false,
+                "keywords": [
+                  "4. Current position is updated to (target of e, σ’), goto step 2."
+                ],
+                "eventId": "9",
+                "disabled": false
+              },
+              {
+                "type": "child",
+                "name": "signature safety game",
+                "id": "signature_safety_game",
+                "merged": false,
+                "children": [
+                  {
+                    "type": "show",
+                    "id": "A_more_formal_definition_of_the_potential_game",
+                    "name": "A more formal definition of the potential game",
+                    "merged": false,
+                    "keywords": [
+                      "A more formal definition of the potential game"
+                    ],
+                    "eventId": "1",
+                    "disabled": false
+                  },
+                  {
+                    "type": "show",
+                    "id": "Positions_of_the_potential_game_are_",
+                    "name": "Positions of the potential game are:",
+                    "merged": false,
+                    "keywords": [
+                      "init + V × Ω + V × Ω × {1, ..., d}.",
+                      "Positions of the potential game are:",
+                      "owner as in V",
+                      "owner is ∃"
+                    ],
+                    "eventId": "2",
+                    "disabled": false
+                  },
+                  {
+                    "type": "show",
+                    "id": "All_edges_have_priority_2,_i.e._G_E2_80_99_is_a_safety_game",
+                    "name": "All edges have priority 2, i.e. G’ is a safety game",
+                    "merged": false,
+                    "keywords": [
+                      "All edges have priority 2, i.e. G’ is a safety game"
+                    ],
+                    "eventId": "3",
+                    "disabled": false
+                  },
+                  {
+                    "type": "show",
+                    "id": "Edges_are_",
+                    "name": "Edges are:",
+                    "merged": false,
+                    "keywords": [
+                      "Edges are:"
+                    ],
+                    "eventId": "4",
+                    "disabled": false
+                  },
+                  {
+                    "type": "show",
+                    "id": "for_every_potential__CF_83__E2_88_88__CE_A9",
+                    "name": "for every potential σ ∈ Ω",
+                    "merged": false,
+                    "keywords": [
+                      "init → (init of G, σ)",
+                      "for every potential σ ∈ Ω"
+                    ],
+                    "eventId": "5",
+                    "disabled": false
+                  },
+                  {
+                    "type": "show",
+                    "id": "if_G_has_an_edge_v__E2_86_92_w_of_priority_i",
+                    "name": "if G has an edge v → w of priority i",
+                    "merged": false,
+                    "keywords": [
+                      "(v, σ) → (w, σ, i)",
+                      "if G has an edge v → w of priority i"
+                    ],
+                    "eventId": "6",
+                    "disabled": false
+                  },
+                  {
+                    "type": "show",
+                    "id": "If_i_is_even,_then__CF_83_E2_80_99_is_equal_to_or_lexicographically_bettern_than__CF_83_on_coordinates__E2_89_A5_i",
+                    "name": "If i is even, then σ’ is equal to or lexicographically bettern than σ on coordinates ≥ i",
+                    "merged": false,
+                    "keywords": [
+                      "If i is even, then σ’ is equal to or lexicographically bettern than σ on coordinates ≥ i",
+                      "If i is odd, then σ’ is lexicographically betten than σ on coordinates ≥ i",
+                      "(w, σ, i) → (w, σ’)",
+                      "if (σ, i, σ’) is consistent"
+                    ],
+                    "eventId": "7",
+                    "disabled": false
+                  }
+                ],
+                "keywords": [
+                  "signature safety game"
+                ],
+                "eventId": "1"
+              },
+              {
+                "type": "show",
+                "id": "Player__E2_88_83_wins_potential_game",
+                "name": "Player ∃ wins potential game",
+                "merged": false,
+                "keywords": [
+                  "Player ∃ wins potential game",
+                  "Player ∃ wins G",
+                  "⇒"
+                ],
+                "eventId": "11",
+                "disabled": false
+              },
+              {
+                "type": "show",
+                "id": "use_signature",
+                "name": "use signature",
+                "merged": false,
+                "keywords": [
+                  "use signature"
+                ],
+                "eventId": "10",
+                "disabled": false
+              },
+              {
+                "type": "show",
+                "id": "use_same_strategy_as_in_potential_game",
+                "name": "use same strategy as in potential game",
+                "merged": false,
+                "keywords": [
+                  "use same strategy as in potential game"
+                ],
+                "eventId": "12",
+                "disabled": false
+              },
+              {
+                "type": "show",
+                "id": "Corollary__time_to_solve_G__E2_89_A4_time_to_solve_potential_game",
+                "name": "Corollary: time to solve G ≤ time to solve potential game",
+                "merged": false,
+                "keywords": [
+                  "Corollary: time to solve G ≤ time to solve potential game"
+                ],
+                "eventId": "13",
+                "disabled": false
+              }
+            ],
+            "keywords": [
+              "d half"
+            ],
+            "eventId": "4"
+          },
+          {
+            "type": "child",
+            "name": "quasi-polynomial signatures",
+            "id": "quasi-polynomial_signatures",
+            "merged": false,
+            "children": [
+              {
+                "type": "show",
+                "id": "In_the_previous_algorithm,_for_a_parity_game_G_we_considered_the_potential_game_of_G,_with_positions_decorated_by__CE_A9_=__7B1,_...,_n_7Dodd",
+                "name": "In the previous algorithm, for a parity game G we considered the potential game of G, with positions decorated by Ω = {1, ..., n}odd",
+                "merged": false,
+                "keywords": [
+                  "In the previous algorithm, for a parity game G we considered the potential game of G, with positions decorated by Ω = {1, ..., n}odd"
+                ],
+                "eventId": "5",
+                "disabled": false
+              },
+              {
+                "type": "show",
+                "id": "For_T__E2_8A_86__CE_A9,_define_G(T)_to_be_the_restriction_of_the_potential_game_which_only_allows_decorations_from_T.",
+                "name": "For T ⊆ Ω, define G(T) to be the restriction of the potential game which only allows decorations from T.",
+                "merged": false,
+                "keywords": [
+                  "For T ⊆ Ω, define G(T) to be the restriction of the potential game which only allows decorations from T."
+                ],
+                "eventId": "6",
+                "disabled": false
+              },
+              {
+                "type": "show",
+                "id": "Player__E2_88_83_wins_G(U)_for_some_U__E2_8A_86__CE_A9_of_size__E2_89_A4_n",
+                "name": "Player ∃ wins G(U) for some U ⊆ Ω of size ≤ n",
+                "merged": false,
+                "keywords": [
+                  "Player ∃ wins G",
+                  "⟺",
+                  "Player ∃ wins G(S) for some S ⊆ Ω of size ≤ n",
+                  "Player ∃ wins G(U) for some U ⊆ Ω of size ≤ n"
+                ],
+                "eventId": "4",
+                "disabled": false
+              },
+              {
+                "type": "show",
+                "id": "Proof._The_signature_has_image_of_size__E2_89_A4_n",
+                "name": "Proof. The signature has image of size ≤ n",
+                "merged": false,
+                "keywords": [
+                  "Proof. The signature has image of size ≤ n"
+                ],
+                "eventId": "3",
+                "disabled": false
+              },
+              {
+                "type": "show",
+                "id": "player__E2_88_83_wins_G(S)_and_S__E2_89_A4_T",
+                "name": "player ∃ wins G(S) and S ≤ T",
+                "merged": false,
+                "keywords": [
+                  "For every S, T ⊆ Ω:",
+                  "player ∃ wins G(S) and S ≤ T",
+                  "player ∃ wins G(T)",
+                  "⇒"
+                ],
+                "eventId": "8",
+                "disabled": false
+              },
+              {
+                "type": "show",
+                "id": "such_that_S__E2_89_A4_T_for_all_S__E2_8A_86__CE_A9_of_size__E2_89_A4_n.",
+                "name": "such that S ≤ T for all S ⊆ Ω of size ≤ n.",
+                "merged": false,
+                "keywords": [
+                  "One can compute T of size at most",
+                  "such that S ≤ T for all S ⊆ Ω of size ≤ n."
+                ],
+                "eventId": "9",
+                "disabled": false
+              },
+              {
+                "type": "show",
+                "id": "Corollary._Player__E2_88_83_wins_G__E2_9F_BA_player__E2_88_83_wins_G(T).",
+                "name": "Corollary. Player ∃ wins G ⟺ player ∃ wins G(T).",
+                "merged": false,
+                "keywords": [
+                  "Corollary. Player ∃ wins G ⟺ player ∃ wins G(T)."
+                ],
+                "eventId": "7",
+                "disabled": false
+              },
+              {
+                "type": "show",
+                "id": "solving_a_safety_game_of_size",
+                "name": "solving a safety game of size",
+                "merged": false,
+                "keywords": [
+                  "solving a safety game of size"
+                ],
+                "eventId": "10",
+                "disabled": false
+              },
+              {
+                "type": "child",
+                "name": "potential trees",
+                "id": "potential_trees",
+                "merged": false,
+                "children": [
+                  {
+                    "type": "show",
+                    "id": "The_tree_of_potentials_when_n_=_4_and_odd_=__7B1,_3,_5_7D",
+                    "name": "The tree of potentials when n = 4 and odd = {1, 3, 5}",
+                    "merged": false,
+                    "keywords": [
+                      "The set of potentials, Ω = {1, ..., n}odd, is a tree",
+                      "The tree of potentials when n = 4 and odd = {1, 3, 5}",
+                      "5",
+                      "3",
+                      "1"
+                    ],
+                    "eventId": "2",
+                    "disabled": false
+                  },
+                  {
+                    "type": "show",
+                    "id": "5__2_3__3_1__1",
+                    "name": "5: 2 3: 3 1: 1",
+                    "merged": false,
+                    "keywords": [
+                      "5: 2 3: 3 1: 1"
+                    ],
+                    "eventId": "3",
+                    "disabled": false
+                  },
+                  {
+                    "type": "show",
+                    "id": "decreases_on_coordinates__E2_89_A55",
+                    "name": "decreases on coordinates ≥5",
+                    "merged": false,
+                    "keywords": [
+                      "5: 1 3: 4 1: 2",
+                      "5",
+                      "decreases on coordinates ≥5"
+                    ],
+                    "eventId": "4",
+                    "disabled": false
+                  },
+                  {
+                    "type": "show",
+                    "id": "stays_the_same_or_improves_on_coordinates__E2_89_A54",
+                    "name": "stays the same or improves on coordinates ≥4",
+                    "merged": false,
+                    "keywords": [
+                      "5: 1 3: 1 1: 2",
+                      "4",
+                      "stays the same or improves on coordinates ≥4"
+                    ],
+                    "eventId": "5",
+                    "disabled": false
+                  },
+                  {
+                    "type": "show",
+                    "id": "3",
+                    "name": "3",
+                    "merged": false,
+                    "keywords": [
+                      "3"
+                    ],
+                    "eventId": "6",
+                    "disabled": false
+                  },
+                  {
+                    "type": "show",
+                    "id": "Vector_11",
+                    "name": "Vector 11",
+                    "merged": false,
+                    "keywords": [
+                      "Vector 11"
+                    ],
+                    "eventId": "10",
+                    "disabled": false
+                  },
+                  {
+                    "type": "show",
+                    "id": "Line_33",
+                    "name": "Line 33",
+                    "merged": false,
+                    "keywords": [
+                      "Line 33"
+                    ],
+                    "eventId": "11",
+                    "disabled": false
+                  },
+                  {
+                    "type": "show",
+                    "id": "Fact._If_S,_T__E2_8A_86__CE_A9_are_isomorphic_as_sibling-ordered_trees,_then_the_games_G(S)_and_G(T)_are_the_same.",
+                    "name": "Fact. If S, T ⊆ Ω are isomorphic as sibling-ordered trees, then the games G(S) and G(T) are the same.",
+                    "merged": false,
+                    "keywords": [
+                      "Fact. If S, T ⊆ Ω are isomorphic as sibling-ordered trees, then the games G(S) and G(T) are the same."
+                    ],
+                    "eventId": "7",
+                    "disabled": false
+                  },
+                  {
+                    "type": "child",
+                    "name": "isomorphic trees",
+                    "id": "isomorphic_trees",
+                    "merged": false,
+                    "children": [
+                      {
+                        "type": "show",
+                        "id": "An_isomorphism_between_two_sibling-ordered_trees_is_a_bijection_between_their_nodes_which_preserves_the_relations__E2_80_9Cx_is_the_parent_of_y_E2_80_9D_and__E2_80_9Cx_is_a_sibling_to_the_right_of_y_E2_80_9D.",
+                        "name": "An isomorphism between two sibling-ordered trees is a bijection between their nodes which preserves the relations “x is the parent of y” and “x is a sibling to the right of y”.",
+                        "merged": false,
+                        "keywords": [
+                          "An isomorphism between two sibling-ordered trees is a bijection between their nodes which preserves the relations “x is the parent of y” and “x is a sibling to the right of y”."
+                        ],
+                        "eventId": "1",
+                        "disabled": false
+                      },
+                      {
+                        "type": "show",
+                        "id": "These_two_trees_are_isomorphic",
+                        "name": "These two trees are isomorphic",
+                        "merged": false,
+                        "keywords": [
+                          "These two trees are isomorphic"
+                        ],
+                        "eventId": "2",
+                        "disabled": false
+                      },
+                      {
+                        "type": "show",
+                        "id": "This_one_is_not_isomorphic_to_the_above",
+                        "name": "This one is not isomorphic to the above",
+                        "merged": false,
+                        "keywords": [
+                          "This one is not isomorphic to the above"
+                        ],
+                        "eventId": "3",
+                        "disabled": false
+                      }
+                    ],
+                    "keywords": [
+                      "isomorphic trees"
+                    ],
+                    "eventId": "1"
+                  },
+                  {
+                    "type": "show",
+                    "id": "Definition._S__E2_89_A4_T_is_S_isomorphic,_as_a_sibling-ordered_tree,_to_a_subset_of_T.",
+                    "name": "Definition. S ≤ T is S isomorphic, as a sibling-ordered tree, to a subset of T.",
+                    "merged": false,
+                    "keywords": [
+                      "Definition. S ≤ T is S isomorphic, as a sibling-ordered tree, to a subset of T."
+                    ],
+                    "eventId": "8",
+                    "disabled": false
+                  },
+                  {
+                    "type": "show",
+                    "id": "If_S__E2_89_A4_T,_then_G(S)_is_easier_than_G(T)_for__E2_88_83",
+                    "name": "If S ≤ T, then G(S) is easier than G(T) for ∃",
+                    "merged": false,
+                    "keywords": [
+                      "If S ≤ T, then G(S) is easier than G(T) for ∃"
+                    ],
+                    "eventId": "9",
+                    "disabled": false
+                  }
+                ],
+                "keywords": [
+                  "potential trees"
+                ],
+                "eventId": "1"
+              },
+              {
+                "type": "child",
+                "name": "universal trees",
+                "id": "universal_trees",
+                "merged": false,
+                "children": [
+                  {
+                    "type": "show",
+                    "id": "We_are_searching_for_a_sibling-ordered_tree_T_of_height_h_such_that_every_sibling-ordered_tree_of_at_most_n_leaves_can_be_obtained_from_T_by_deleting_nodes.",
+                    "name": "We are searching for a sibling-ordered tree T of height h such that every sibling-ordered tree of at most n leaves can be obtained from T by deleting nodes.",
+                    "merged": false,
+                    "keywords": [
+                      "We are searching for a sibling-ordered tree T of height h such that every sibling-ordered tree of at most n leaves can be obtained from T by deleting nodes.",
+                      "|odd|"
+                    ],
+                    "eventId": "2",
+                    "disabled": false
+                  },
+                  {
+                    "type": "show",
+                    "id": "A_simple_answer_is_the_complete_tree_of_height_h,_where_every_non-leaf_has_exactly_n_children.",
+                    "name": "A simple answer is the complete tree of height h, where every non-leaf has exactly n children.",
+                    "merged": false,
+                    "keywords": [
+                      "A simple answer is the complete tree of height h, where every non-leaf has exactly n children."
+                    ],
+                    "eventId": "3",
+                    "disabled": false
+                  },
+                  {
+                    "type": "show",
+                    "id": "5",
+                    "name": "5",
+                    "merged": false,
+                    "keywords": [
+                      "5",
+                      "3",
+                      "1"
+                    ],
+                    "eventId": "4",
+                    "disabled": false
+                  },
+                  {
+                    "type": "show",
+                    "id": "Here_is_a_smaller_one.",
+                    "name": "Here is a smaller one.",
+                    "merged": false,
+                    "keywords": [
+                      "Here is a smaller one."
+                    ],
+                    "eventId": "5",
+                    "disabled": false
+                  },
+                  {
+                    "type": "child",
+                    "name": "small universal tree",
+                    "id": "small_universal_tree",
+                    "merged": false,
+                    "children": [
+                      {
+                        "type": "show",
+                        "id": "We_are_searching_for_a_tree_T(n,_h)_which_has_height_h_and_embeds_all_trees_of_height_h_with_n_nodes.",
+                        "name": "We are searching for a tree T(n, h) which has height h and embeds all trees of height h with n nodes.",
+                        "merged": false,
+                        "keywords": [
+                          "We are searching for a tree T(n, h) which has height h and embeds all trees of height h with n nodes."
+                        ],
+                        "eventId": "3",
+                        "disabled": false
+                      },
+                      {
+                        "type": "show",
+                        "id": "T(n/2,_h)",
+                        "name": "T(n/2, h)",
+                        "merged": false,
+                        "keywords": [
+                          "T(n, h)",
+                          "T(n/2, h)",
+                          "T(n, h–1)"
+                        ],
+                        "eventId": "4",
+                        "disabled": false
+                      },
+                      {
+                        "type": "show",
+                        "id": "This_tree_emeds_all_trees_of_height_h_with_n_nodes.",
+                        "name": "This tree emeds all trees of height h with n nodes.",
+                        "merged": false,
+                        "keywords": [
+                          "This tree emeds all trees of height h with n nodes."
+                        ],
+                        "eventId": "6",
+                        "disabled": false
+                      },
+                      {
+                        "type": "show",
+                        "id": "Assuming_h__E2_89_A4_n2,_this_tree_has_size_at_most",
+                        "name": "Assuming h ≤ n2, this tree has size at most",
+                        "merged": false,
+                        "keywords": [
+                          "Assuming h ≤ n2, this tree has size at most"
+                        ],
+                        "eventId": "5",
+                        "disabled": false
+                      },
+                      {
+                        "type": "child",
+                        "name": "embeds all trees",
+                        "id": "embeds_all_trees",
+                        "merged": false,
+                        "children": [
+                          {
+                            "type": "show",
+                            "id": "T(n/2,_h)",
+                            "name": "T(n/2, h)",
+                            "merged": false,
+                            "keywords": [
+                              "T(n, h)",
+                              "T(n/2, h)",
+                              "T(n, h–1)"
+                            ],
+                            "eventId": "1",
+                            "disabled": false
+                          },
+                          {
+                            "type": "show",
+                            "id": "Take_any_tree_S_of_height_h_with_n_nodes.",
+                            "name": "Take any tree S of height h with n nodes.",
+                            "merged": false,
+                            "keywords": [
+                              "Take any tree S of height h with n nodes."
+                            ],
+                            "eventId": "2",
+                            "disabled": false
+                          },
+                          {
+                            "type": "show",
+                            "id": "Group_62",
+                            "name": "Group 62",
+                            "merged": true,
+                            "keywords": [
+                              "Group 62"
+                            ],
+                            "eventId": "3",
+                            "disabled": false
+                          },
+                          {
+                            "type": "show",
+                            "id": "Partition_the_subtrees_of_the_root_into_three_groups_",
+                            "name": "Partition the subtrees of the root into three groups:",
+                            "merged": false,
+                            "keywords": [
+                              "Partition the subtrees of the root into three groups:"
+                            ],
+                            "eventId": "5",
+                            "disabled": false
+                          },
+                          {
+                            "type": "show",
+                            "id": "So_that_the_left_and_right_groups_have_at_most_n/2_nodes.",
+                            "name": "So that the left and right groups have at most n/2 nodes.",
+                            "merged": false,
+                            "keywords": [
+                              "So that the left and right groups have at most n/2 nodes.",
+                              "one middle tree",
+                              "several right trees",
+                              "several left trees"
+                            ],
+                            "eventId": "4",
+                            "disabled": false
+                          }
+                        ],
+                        "keywords": [
+                          "embeds all trees"
+                        ],
+                        "eventId": "2"
+                      },
+                      {
+                        "type": "child",
+                        "name": "size of universal tree",
+                        "id": "size_of_universal_tree",
+                        "merged": false,
+                        "children": [
+                          {
+                            "type": "show",
+                            "id": "T(n/2,_h)",
+                            "name": "T(n/2, h)",
+                            "merged": false,
+                            "keywords": [
+                              "T(n, h)",
+                              "T(n/2, h)",
+                              "T(n, h–1)"
+                            ],
+                            "eventId": "1",
+                            "disabled": false
+                          },
+                          {
+                            "type": "show",
+                            "id": "A_node_of_this_tree_can_be_identified_by_a_word",
+                            "name": "A node of this tree can be identified by a word",
+                            "merged": false,
+                            "keywords": [
+                              "A node of this tree can be identified by a word",
+                              "•••••••••••••••••••",
+                              "colour • is used at most h times",
+                              "colours • and • are used at most log n times"
+                            ],
+                            "eventId": "2",
+                            "disabled": false
+                          },
+                          {
+                            "type": "show",
+                            "id": "log(n)_times_choose_a_letter_which_is_either__E2_80_A2_or__E2_80_A2_and_a_position_for_it",
+                            "name": "log(n) times choose a letter which is either • or • and a position for it",
+                            "merged": false,
+                            "keywords": [
+                              "The number of such words is at most",
+                              "choose the length of the word",
+                              "log(n) times choose a letter which is either • or • and a position for it"
+                            ],
+                            "eventId": "3",
+                            "disabled": false
+                          },
+                          {
+                            "type": "show",
+                            "id": "assuming",
+                            "name": "assuming",
+                            "merged": false,
+                            "keywords": [
+                              "assuming"
+                            ],
+                            "eventId": "4",
+                            "disabled": false
+                          }
+                        ],
+                        "keywords": [
+                          "size of universal tree"
+                        ],
+                        "eventId": "1"
+                      }
+                    ],
+                    "keywords": [
+                      "small universal tree"
+                    ],
+                    "eventId": "1"
+                  }
+                ],
+                "keywords": [
+                  "universal trees"
+                ],
+                "eventId": "2"
+              }
+            ],
+            "keywords": [
+              "quasi-polynomial signatures"
+            ],
+            "eventId": "3"
+          }
+        ],
+        "keywords": [
+          "quasi-polynomial"
+        ],
+        "eventId": "10"
+      }
+    ],
+    "keywords": [
+      "Automata, logic & games",
+      "Lecture 1 Automata & logic for finite words",
+      "new slide"
+    ],
+    "eventId": "root"
+  },
+  "soundDict": {}
+}

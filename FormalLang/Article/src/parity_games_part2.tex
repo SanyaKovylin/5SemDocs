@@ -1,0 +1,585 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows,positioning}
+
+\tikzset{
+  v0/.style={circle, draw, thick, minimum size=10mm, inner sep=1pt,
+    align=center, fill=black!4},
+  v1/.style={rectangle, draw, thick, minimum size=10mm, inner sep=1pt,
+    align=center, fill=black!12},
+  ar/.style={->, >=stealth, thick},
+}
+
+\newcommand{\finalarena}{%
+  \begin{tikzpicture}[scale=0.95]
+    \node[v0,font=\small] (p) at (0,0) {$p$\\{\tiny 2}};
+    \node[v1,font=\small] (q) at (3.1,1.2) {$q$\\{\tiny 1}};
+    \node[v0,font=\small] (r) at (0.1,-1.9) {$r$\\{\tiny 0}};
+    \node[v0,font=\small] (s) at (3.1,-1.9) {$s$\\{\tiny 3}};
+    \draw[ar, bend left=20] (p) to (q);
+    \draw[ar, bend left=20] (q) to (p);
+    \draw[ar] (p) to (r);
+    \draw[ar] (q) to (s);
+    \draw[ar] (r) to[loop below] (r);
+    \draw[ar] (s) to (p);
+    \node[left=0.5mm of p, font=\scriptsize] {$(0,0)$};
+    \node[right=0.5mm of q, font=\scriptsize] {$(1,1)$};
+    \node[left=0.5mm of r, font=\scriptsize] {$(0,0)$};
+    \node[right=0.5mm of s, font=\scriptsize] {$(1,0)$};
+  \end{tikzpicture}%
+}
+
+\usetheme{Madrid}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}[triangle]
+\setbeamerfont{title}{size=\Large}
+\setbeamerfont{subtitle}{size=\normalsize}
+
+\title[Игры чётности II]{Игры чётности, часть II}
+\subtitle{Малые прогресс-меры и автоматная теория, применимая к их решению}
+\author{Доклад по формальным языкам и автоматам}
+\date{\today}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Рамка второй части}
+  \begin{itemize}
+    \item Алгоритм прогресс-мер решает конечную игру чётности
+      \(G=(V,V_0,V_1,E)\), \(\Omega:V\to D\), и находит
+      \(V=W_0\sqcup W_1\) вместе с позиционными стратегиями.
+    \item Автоматная треть отвечает на два вопроса:
+      \begin{enumerate}
+        \item откуда берутся такие игры --- из чётных автоматов на словах
+          и деревьях, из детерминизации, из \(\mu\)-исчисления;
+        \item что даёт их решение --- непустоту \(\omega\)-автомата,
+          принятие дерева, модельную проверку формул.
+      \end{enumerate}
+  \end{itemize}
+
+  \begin{center}\small
+    автомат / формула \\[2pt]
+    \(\downarrow\) \\[2pt]
+    игра чётности \\[2pt]
+    \(\downarrow\) \\[2pt]
+    прогресс-меры \\[2pt]
+    \(\downarrow\) \\[2pt]
+    \(W_0/W_1\), стратегии \\[2pt]
+    \(\downarrow\) \\[2pt]
+    ответ про автомат или формулу
+  \end{center}
+\end{frame}
+
+\begin{frame}{Идея прогресс-мер}
+  \begin{itemize}
+    \item Каждой вершине приписывается локальное значение ---
+      \emph{прогресс-мера}.
+    \item Мера измеряет, насколько сильно игрок~1 может «настаивать»
+      на нечётных приоритетах, прежде чем игрок~0 ответит большим
+      чётным приоритетом.
+    \item Значения монотонно поднимаются до наименьшей неподвижной
+      точки.
+  \end{itemize}
+
+  \begin{block}{Что это даёт}
+    \begin{itemize}
+      \item псевдополиномиальную оценку по числу приоритетов;
+      \item полиномиальную память;
+      \item локальные обновления: значение меняется в одной вершине;
+      \item прямое доказательство корректности через конечный спуск.
+    \end{itemize}
+  \end{block}
+
+  \medskip
+  \emph{Прогресс-мера --- счётчик нечётного давления на вершине.
+  Подъём --- распространение давления назад по рёбрам.}
+\end{frame}
+
+\begin{frame}{Пространство мер}
+  Пусть нечётные приоритеты игры:
+  \[
+    p_1<p_2<\cdots<p_k,
+    \qquad
+    n_{p_j}=\bigl|\{v\in V\mid \Omega(v)=p_j\}\bigr|.
+  \]
+  Пространство мер:
+  \[
+    M=[0,n_{p_k}]\times\cdots\times[0,n_{p_1}],
+    \qquad
+    M_\top=M\cup\{\top\}.
+  \]
+  Мера вершины:
+  \[
+    \mu(v)=(r_{p_k},\ldots,r_{p_1}).
+  \]
+  Компоненты соответствуют \textbf{только нечётным} приоритетам.
+  Элемент \(\top\) больше всех элементов \(M\).
+
+  \medskip
+  При сравнении на приоритете \(p\) отбрасываются координаты для
+  нечётных приоритетов меньше \(p\): остаётся \(p\)-усечение.
+
+  \begin{center}\small
+    \(\mu(v)=(r_3,r_1)\): \quad
+    \(r_3\) --- старший нечётный, \quad
+    \(r_1\) --- младший нечётный.
+  \end{center}
+
+  Для арены с нечётными приоритетами 1 и 3 и \(n_1=n_3=1\)
+  мера --- пара \((r_3,r_1)\in\{0,1\}^2\).
+\end{frame}
+
+\begin{frame}{Условие прогресса}
+  \textbf{Определение.}
+  Отображение \(\mu:V\to M_\top\) называется прогресс-мерой, если для
+  каждой \(v\) с \(\mu(v)\neq\top\):
+  \[
+    \begin{aligned}
+      v\in V_0:\quad &
+      \exists (v,w)\in E:\ \mu(v)\succeq_{\Omega(v)}\mu(w),\\
+      v\in V_1:\quad &
+      \forall (v,w)\in E:\ \mu(v)\succeq_{\Omega(v)}\mu(w),
+    \end{aligned}
+  \]
+  причём если \(\Omega(v)\) нечётно, неравенство \textbf{строгое}:
+  \(\succ_{\Omega(v)}\).
+
+  \begin{itemize}
+    \item На \textbf{чётном} приоритете равенство разрешено: игрок~0
+      может бесконечно петлять на чётном приоритете.
+    \item На \textbf{нечётном} приоритете нужно строгое падение: иначе
+      игрок~1 бесконечно «настаивал» бы на нечётном.
+    \item Кванторы повторяют игру: \(V_0\) --- «существует ребро»,
+      \(V_1\) --- «все рёбра».
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Пример конечной прогресс-меры}
+  \small
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.44\textwidth}
+      \centering
+      \finalarena
+
+      \vspace{1mm}
+      {\scriptsize
+      \(V_0=\{p,r,s\}\), \(V_1=\{q\}\);\\
+      \(\Omega\): \(p\mapsto2\), \(q\mapsto1\), \(r\mapsto0\),
+      \(s\mapsto3\).\\
+      Нечётные приоритеты 1 и 3, \(n_1=n_3=1\);\\
+      мера \((r_3,r_1)\in\{0,1\}^2\).}
+    \end{column}
+    \begin{column}{0.54\textwidth}
+      \begin{center}
+      \scriptsize
+      \setlength{\tabcolsep}{4pt}
+      \begin{tabular}{@{}c|c|l@{}}
+        \toprule
+        \(v\) & \(\Omega(v)\) & проверка прогресса\\
+        \midrule
+        \(p\) & 2 & \((0)\succeq(0)\) на \(p\to r\)\\
+        \(q\) & 1 & \((1,1)\succ(0,0)\), \((1,1)\succ(1,0)\)\\
+        \(r\) & 0 & \((0,0)\succeq(0,0)\)\\
+        \(s\) & 3 & \((1)\succ(0)\) на \(s\to p\)\\
+        \bottomrule
+      \end{tabular}
+      \end{center}
+
+      На приоритете \(p\) сравнение идёт по \(p\)-усечению:
+      для \(p\) и \(s\) это одна координата \(r_3\).
+
+      \medskip
+      Все значения конечны, \(\top\) не возникает;
+      по теореме корректности \(W_0(G)=V\).
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Оператор Lift}
+  Для ребра \((v,w)\):
+  \[
+    \mathrm{lift}(\mu,v,w)
+    =
+    \min\{\sigma\ge\mu(v)\mid
+    \mu[v\mapsto\sigma]\text{ делает }(v,w)\text{ прогрессивным}\}.
+  \]
+  Если такого \(\sigma\in M\) нет, полагаем
+  \(\mathrm{lift}(\mu,v,w)=\top\).
+
+  Для вершины:
+  \[
+    \mathrm{Lift}(\mu,v)=
+    \begin{cases}
+      \min\limits_{(v,w)\in E}\mathrm{lift}(\mu,v,w), & v\in V_0,\\[6pt]
+      \max\limits_{(v,w)\in E}\mathrm{lift}(\mu,v,w), & v\in V_1.
+    \end{cases}
+  \]
+
+  \begin{itemize}
+    \item Игроку~0 достаточно \textbf{одного} прогрессивного ребра ---
+      берём минимум.
+    \item Игроку~1 нужны \textbf{все} прогрессивные рёбра ---
+      берём максимум порогов.
+  \end{itemize}
+
+  Оператор монотонен: значения только растут. Пространство \(M_\top\)
+  конечно, поэтому подъёмы не могут продолжаться бесконечно.
+\end{frame}
+
+\begin{frame}[fragile]{Алгоритм подъёма}
+  \begin{block}{SmallProgressMeasure}
+    \small
+    \begin{verbatim}
+SmallProgressMeasure(G, Omega):
+    mu(v) <- (0,...,0) for all v in V
+
+    while exists v: Lift(mu,v) > mu(v):
+        mu(v) <- Lift(mu,v)
+
+    return W1 = { v : mu(v) = TOP },
+           W0 = V \ W1
+    \end{verbatim}
+  \end{block}
+
+  \begin{itemize}
+    \item Стартуем с наименьшей меры \((0,\ldots,0)\).
+    \item Каждый подъём увеличивает значение в конечном порядке
+      \(M_\top\).
+    \item Алгоритм останавливается на \textbf{наименьшей неподвижной
+      точке}.
+    \item \(\top\) означает «мера исчерпана»: игрок~1 может удерживать
+      нечётный приоритет бесконечно.
+    \item Вершины с конечными значениями выигрышны для игрока~0.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Пример работы Lift}
+  \small
+  Та же арена, та же пара \((r_3,r_1)\); старт \(\mu_0(v)=(0,0)\).
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.40\textwidth}
+      \centering
+      \finalarena
+    \end{column}
+    \begin{column}{0.58\textwidth}
+      \centering
+      \scriptsize
+      \setlength{\tabcolsep}{4pt}
+      \begin{tabular}{@{}c|c|c|c|c|c@{}}
+        \toprule
+        шаг & \(v\) & \(\mu(p)\) & \(\mu(q)\) & \(\mu(r)\) & \(\mu(s)\)\\
+        \midrule
+        0 & --- & \((0,0)\) & \((0,0)\) & \((0,0)\) & \((0,0)\)\\
+        1 & \(q\) & \((0,0)\) & \((0,1)\) & \((0,0)\) & \((0,0)\)\\
+        2 & \(s\) & \((0,0)\) & \((0,1)\) & \((0,0)\) & \((1,0)\)\\
+        3 & \(q\) & \((0,0)\) & \((1,1)\) & \((0,0)\) & \((1,0)\)\\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+  \end{columns}
+
+  \vspace{-1.5mm}
+  \begin{enumerate}
+    \item \(q\in V_1\), \(\Omega(q)=1\): для \(q\to p\) нужен порог \((0,1)\),
+      для \(q\to s\) при старом \(\mu(s)=(0,0)\) --- тоже \((0,1)\);
+      максимум \((0,1)\).
+    \item \(s\in V_0\), \(\Omega(s)=3\): сравнение только по \(r_3\);
+      для \(s\to p\) достаточно \((1,0)\).
+    \item После этого для \(q\to s\) нужен порог \((1,1)\);
+      для \(q\to p\) --- \((0,1)\); максимум \((1,1)\).
+  \end{enumerate}
+  Система стабилизировалась в конечной мере со слайда~6.
+\end{frame}
+
+\begin{frame}{Когда мера «ломается»: значение \(\top\)}
+  \small
+  Пусть единственный нечётный приоритет равен 1, так что
+  \(M=\{0,1,\top\}\).
+
+  \begin{center}
+    \begin{tabular}{@{}c@{\hspace{12mm}}c@{}}
+      \begin{tikzpicture}[scale=0.9]
+        \node[v0,font=\small] (a) at (0,0) {$a$\\{\tiny 2}};
+        \node[v1,font=\small] (b) at (-2.3,0) {$b$\\{\tiny 1}};
+        \draw[ar] (b) to (a);
+        \draw[ar] (a) to[loop above] (a);
+        \node[below=0.5mm of a, font=\scriptsize] {$\mu(a)=0$};
+        \node[below=0.5mm of b, font=\scriptsize] {$\mu(b)=1$};
+      \end{tikzpicture}
+      &
+      \begin{tikzpicture}[scale=0.9]
+        \node[v1,font=\small] (b) at (0,0) {$b$\\{\tiny 1}};
+        \draw[ar] (b) to[loop above] (b);
+        \node[below=0.5mm of b, font=\scriptsize] {$\mu(b)=\top$};
+      \end{tikzpicture}
+      \\[1mm]
+      {\scriptsize (а) ребро \(b\to a\): \(W_0=\{a,b\}\)}
+      &
+      {\scriptsize (б) петля \(b\to b\): \(b\in W_1\)}
+    \end{tabular}
+  \end{center}
+
+  \begin{itemize}
+    \item Для чётной \(a\) условие выполнено:
+      \(\mu(a)\succeq_2\mu(a)\).
+    \item Для нечётной \(b\) нужно
+      \(\mu(b)\succ_1\mu(a)=0\); минимальный подъём даёт
+      \(\mu(b)=1\).
+  \end{itemize}
+
+  В~(а) из \(b\) партия уходит в \(a\), а в \(a\) игрок~0 удерживает
+  чётный приоритет~2. В~(б) ребро \(b\to a\) заменено на петлю
+  \(b\to b\): требуется \(\mu(b)\succ_1\mu(b)\), что невозможно, и
+  игрок~1 бесконечно возвращается к нечётному приоритету~1.
+\end{frame}
+
+\begin{frame}{Корректность}
+  \textbf{Теорема (Юрдзиньский).}
+  Наименьшая прогресс-мера даёт правильное разбиение:
+  \[
+    W_1=\{v\mid \mu(v)=\top\},\qquad
+    W_0=V\setminus W_1.
+  \]
+
+  \textbf{Идея доказательства.}
+  \begin{enumerate}
+    \item Если \(\mu(v)\neq\top\), игрок~0 следует прогрессивным рёбрам:
+      в \(V_0\) выбирает такое ребро, в \(V_1\) все рёбра прогрессивны.
+    \item Вдоль партии мера не возрастает, а на каждом нечётном
+      приоритете строго убывает.
+    \item Пусть максимальный бесконечно частый приоритет \(p\) нечётен.
+      Тогда после некоторого момента приоритеты \(>p\) не встречаются,
+      а при каждом посещении \(p\) мера строго убывает на
+      \(p\)-усечении.
+    \item Но конечный вектор из натуральных чисел не может бесконечно
+      строго убывать. Противоречие: максимум чётен, игрок~0 выигрывает.
+    \item Обратно, по выигрышной стратегии строится конечная
+      прогресс-мера: ранг вершины по убывающим нечётным приоритетам.
+  \end{enumerate}
+  Стратегия позиционна: зависит только от вершины и выбранного
+  прогрессивного ребра.
+\end{frame}
+
+\begin{frame}{Сложность}
+  Пусть \(k=\lfloor d/2\rfloor\) --- число нечётных приоритетов. Тогда
+  \[
+    |M|=\prod_{j=1}^{k}(n_{p_j}+1)
+    \le
+    \left(\frac{n}{k}+1\right)^k
+    =
+    O\!\left(\left(\frac{n}{\lfloor d/2\rfloor}\right)^{\lfloor d/2\rfloor}\right).
+  \]
+  Подъёмов не больше \(|M|\) на вершину; каждый просматривает
+  исходящие рёбра и сравнивает векторы за \(O(d)\). Итог:
+  \[
+    O\!\left(d\,m\left(\frac{n}{\lfloor d/2\rfloor}\right)^{\lfloor d/2\rfloor}\right).
+  \]
+  Память полиномиальна: \(O(nd)\) счётчиков плюс граф.
+
+  \begin{itemize}
+    \item При фиксированном \(d\) это полином от \(n\).
+    \item В общем случае это \textbf{не} полиномиальный алгоритм:
+      показатель зависит от \(d\).
+    \item При \(d\approx n\) оценка всё ещё экспоненциальна.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{\(\omega\)-слова и чётные автоматы}
+  \small
+  Для \(w\in\Sigma^\omega\) условие задаётся на пробеге
+  \(\rho=q_0q_1\ldots\in Q^\omega\),
+  \[
+    \mathrm{Inf}(\rho)=\{q\in Q\mid q\text{ встречается в }\rho
+    \text{ бесконечно часто}\}.
+  \]
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.50\textwidth}
+      \scriptsize
+      Основные условия:
+      \begin{itemize}
+        \item \textbf{Бюхи:} \(\mathrm{Inf}(\rho)\cap F\neq\varnothing\);
+        \item \textbf{Кобхи:} \(\mathrm{Inf}(\rho)\subseteq F\);
+        \item \textbf{Рабин:} \(\exists i\ (\mathrm{Inf}(\rho)\cap E_i=\varnothing
+          \text{ и }\mathrm{Inf}(\rho)\cap F_i\neq\varnothing)\);
+        \item \textbf{Стретт:} \(\forall i\ (\mathrm{Inf}(\rho)\cap E_i=\varnothing
+          \text{ или }\mathrm{Inf}(\rho)\cap F_i\neq\varnothing)\);
+        \item \textbf{Мюллер:} \(\mathrm{Inf}(\rho)\in\mathcal F\);
+        \item \textbf{чётность:} \(\max\mathrm{Inf}(\rho)\) чётно.
+      \end{itemize}
+      Чётное условие обобщает Бюхи и Кобхи и кодирует остальные;
+      принятый язык называется \(\omega\)-регулярным.
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \centering
+      \begin{tikzpicture}[scale=0.95]
+        \node[v0,font=\small] (q0) at (0,0) {$q_0$\\{\tiny 1}};
+        \node[v0,font=\small] (q1) at (2.7,0) {$q_1$\\{\tiny 2}};
+        \draw[ar, bend left=22] (q0) to
+          node[above,font=\scriptsize] {$a$} (q1);
+        \draw[ar] (q0) to[loop below]
+          node[below,font=\scriptsize] {$b$} (q0);
+        \draw[ar] (q1) to[loop above]
+          node[above,font=\scriptsize] {$a,b$} (q1);
+      \end{tikzpicture}
+
+      \vspace{1mm}
+      {\scriptsize
+      \textbf{Пример.} \(\Sigma=\{a,b\}\), \(Q=\{q_0,q_1\}\),
+      \(\Omega(q_0)=1\), \(\Omega(q_1)=2\).\\
+      Автомат принимает, когда \(q_1\) посещается бесконечно часто,
+      то есть когда в слове бесконечно много букв \(a\).}
+    \end{column}
+  \end{columns}
+
+  \medskip
+  \textbf{Связь с алгоритмом.}
+  Состояния автомата с приоритетами образуют арену; принимающий
+  пробег --- партия; непустота языка --- игра чётности.
+\end{frame}
+
+\begin{frame}{Детерминизация и непустота}
+  \small
+  Для конечных слов --- конструкция подмножеств. Для \(\omega\)-слов
+  одного множества текущих состояний недостаточно: нужно знать,
+  какие пробеги ещё могут удовлетворять условию приёмки.
+
+  \textbf{Конструкция Сафры} заменяет подмножество упорядоченным
+  деревом подмножеств состояний с метками и счётчиками возраста.
+  По дереву определяются приоритеты так, что максимальный бесконечно
+  частый приоритет чётен тогда и только тогда, когда исходный пробег
+  принимается.
+
+  Следствия:
+  \begin{enumerate}
+    \item каждый \(\omega\)-регулярный язык распознаётся
+      детерминированным чётным автоматом;
+    \item дополнение детерминированного чётного автомата получается
+      сдвигом приоритетов;
+    \item непустота чётного автомата сводится к игре чётности на графе
+      состояний.
+  \end{enumerate}
+
+  \textbf{Игра непустоты.}
+  Позиции --- состояния автомата; игрок~0 выбирает буквы
+  (в недетерминированном случае --- переходы); приоритет позиции ---
+  приоритет состояния; игрок~0 выигрывает, если существует
+  принимающий бесконечный пробег.
+
+  Это ровно та игра, к которой применяется алгоритм прогресс-мер:
+  приоритеты автомата становятся \(\Omega(v)\), а счётчики меры
+  ограничены числом состояний с нечётными приоритетами.
+\end{frame}
+
+\begin{frame}{Автоматы на деревьях: игра принятия}
+  \small
+  Входное дерево \(t:\{0,1\}^*\to\Sigma\). Чётный автомат на деревьях:
+  состояния \(Q\), начальное \(q_0\), приоритеты
+  \(\Omega:Q\to\mathbb N\), переходы
+  \[
+    (q,\sigma)\to(q_0',q_1'),\qquad
+    q,q_0',q_1'\in Q,\ \sigma\in\Sigma.
+  \]
+
+  \textbf{Игра принятия} --- игра чётности:
+  \begin{enumerate}
+    \item позиции игрока~0 --- пары \((q,d)\), где
+      \(d\in\{0,1\}^*\) --- вершина дерева;
+    \item позиции игрока~1 --- тройки \((q_0',q_1',d)\);
+    \item из \((q,d)\) для каждого перехода
+      \((q,t(d))\to(q_0',q_1')\) есть ребро в \((q_0',q_1',d)\);
+    \item из \((q_0',q_1',d)\) есть рёбра в \((q_0',d0)\) и
+      \((q_1',d1)\);
+    \item приоритет \((q,d)\) равен \(\Omega(q)\); приоритет
+      \((q_0',q_1',d)\) --- минимальный чётный, не влияющий на предел.
+  \end{enumerate}
+  Старт --- \((q_0,\varepsilon)\).
+
+  \textbf{Утверждение.}
+  Дерево \(t\) принимается автоматом тогда и только тогда, когда
+  игрок~0 выигрывает из \((q_0,\varepsilon)\).
+
+  Пробег по дереву разворачивается в партию, и наоборот. Выбор
+  перехода --- недетерминизм автомата; выбор направления --- ветвь
+  дерева. Предельные приоритеты совпадают.
+\end{frame}
+
+\begin{frame}{\(\mu\)-исчисление и теорема Рабина}
+  \small
+  Синтаксис модального \(\mu\)-исчисления:
+  \[
+    \varphi::=p\mid\neg p\mid X\mid
+    \varphi\land\psi\mid\varphi\lor\psi\mid
+    \Diamond\varphi\mid\Box\varphi\mid
+    \mu X.\varphi\mid\nu X.\varphi,
+  \]
+  где \(\mu\) и \(\nu\) --- операторы наименьшей и наибольшей
+  неподвижной точки.
+
+  Проверка формулы сводится к игре между проверяющим (игрок~0)
+  и оппонентом (игрок~1):
+  \begin{itemize}
+    \item дизъюнкция и \(\Diamond\) оставляют выбор проверяющему;
+    \item конъюнкция и \(\Box\) --- оппоненту;
+    \item вложенные фиксированные точки задают приоритеты:
+      \(\nu\) получает чётный приоритет, \(\mu\) --- нечётный,
+      глубина вложенности определяет номер.
+  \end{itemize}
+  Истинность формулы в состоянии модели равносильна выигрышу
+  игрока~0 в соответствующей игре чётности. Число позиций линейно по
+  \(|\varphi|\cdot|V|\).
+
+  \textbf{Теорема Рабина:} на бесконечных деревьях монадическая логика
+  второго порядка и чётные автоматы на деревьях имеют одинаковую
+  выразительную силу. \(\mu\)-исчисление даёт более компактный способ
+  задавать те же свойства, а игра чётности --- общий вычислительный
+  механизм.
+\end{frame}
+
+\begin{frame}{Сводная цепочка}
+  \begin{table}
+    \centering
+    \small
+    \begin{tabular}{@{}p{3.2cm}p{5.0cm}p{5.0cm}@{}}
+      \toprule
+      уровень & автоматная модель & что решает алгоритм\\
+      \midrule
+      \(\omega\)-слова & чётный автомат & непустоту языка\\
+      бесконечные деревья & чётный автомат на деревьях &
+      принятие дерева\\
+      логика & \(\mu\)-исчисление, MSO & модельную проверку\\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+
+  Автоматная теория даёт \textbf{вход} для алгоритма: игру чётности
+  с приоритетами состояний. Алгоритм прогресс-мер даёт \textbf{выход}:
+  выигрышные области и позиционные стратегии. Из стратегии
+  восстанавливается принимающий пробег, ветвь дерева или модель
+  формулы.
+\end{frame}
+
+\begin{frame}{Источники}
+  \begin{itemize}
+    \item M.~Jurdzi\'nski. \emph{Small Progress Measures for Solving
+      Parity Games}. STACS 2000, LNCS 1770, pp.~290--301.
+    \item M.~Boja\'nczyk, W.~Czerwi\'nski. \emph{An Automata Toolbox},
+      главы 1--3: \(\omega\)-автоматы, детерминизация, деревья, логика.
+    \item E.~Gr\"adel, W.~Thomas, T.~Wilke (eds.).
+      \emph{Automata, Logics, and Infinite Games}. LNCS 2500, 2002.
+  \end{itemize}
+\end{frame}
+
+\end{document}
