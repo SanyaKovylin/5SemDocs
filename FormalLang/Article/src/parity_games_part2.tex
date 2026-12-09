@@ -207,34 +207,38 @@
 \end{frame}
 
 \begin{frame}{Оператор Lift}
-  Для ребра \((v,w)\):
+  \small
+  Ребро \((v,w)\) \emph{прогрессивно} при мере \(\mu\), если
+  \[
+    \mu(v)\succeq_{\Omega(v)}\mu(w),
+  \]
+  а при нечётном \(\Omega(v)\) — строго: \(\mu(v)\succ_{\Omega(v)}\mu(w)\).
+
+  Запись \(\mu[v\mapsto\sigma]\) означает меру, совпадающую с \(\mu\)
+  всюду, кроме \(v\), где стоит \(\sigma\). «Сделать ребро
+  прогрессивным» — значит поднять \(\mu(v)\) до такого \(\sigma\),
+  при котором неравенство выше выполнено.
+
+  Для ребра:
   \[
     \mathrm{lift}(\mu,v,w)
     =
     \min\{\sigma\ge\mu(v)\mid
-    \mu[v\mapsto\sigma]\text{ делает }(v,w)\text{ прогрессивным}\}.
+    \sigma\succeq_{\Omega(v)}\mu(w)\},
   \]
-  Если такого \(\sigma\in M\) нет, полагаем
-  \(\mathrm{lift}(\mu,v,w)=\top\).
+  при нечётном \(\Omega(v)\) неравенство строгое; если допустимого
+  \(\sigma\in M\) нет, \(\mathrm{lift}(\mu,v,w)=\top\).
 
   Для вершины:
   \[
     \mathrm{Lift}(\mu,v)=
     \begin{cases}
-      \min\limits_{(v,w)\in E}\mathrm{lift}(\mu,v,w), & v\in V_0,\\[6pt]
+      \min\limits_{(v,w)\in E}\mathrm{lift}(\mu,v,w), & v\in V_0,\\[4pt]
       \max\limits_{(v,w)\in E}\mathrm{lift}(\mu,v,w), & v\in V_1.
     \end{cases}
   \]
-
-  \begin{itemize}
-    \item Игроку~0 достаточно \textbf{одного} прогрессивного ребра ---
-      берём минимум.
-    \item Игроку~1 нужны \textbf{все} прогрессивные рёбра ---
-      берём максимум порогов.
-  \end{itemize}
-
-  Оператор монотонен: значения только растут. Пространство \(M_\top\)
-  конечно, поэтому подъёмы не могут продолжаться бесконечно.
+  Игроку~0 достаточно одного прогрессивного ребра --- берём минимум;
+  игроку~1 нужны все --- берём максимум.
 \end{frame}
 
 \begin{frame}[fragile]{Алгоритм подъёма}
@@ -266,41 +270,48 @@ SmallProgressMeasure(G, Omega):
 
 \begin{frame}{Пример работы Lift}
   \small
-  Та же арена, та же пара \((r_3,r_1)\); старт \(\mu_0(v)=(0,0)\).
+  Старт \(\mu_0(v)=(0,0)\); на рисунке — итог.
+  После шага \(\mu(v)\leftarrow\mathrm{Lift}(\mu,v)\).
 
   \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.40\textwidth}
+    \begin{column}{0.38\textwidth}
       \centering
       \finalarena
     \end{column}
-    \begin{column}{0.58\textwidth}
+    \begin{column}{0.60\textwidth}
       \centering
       \scriptsize
       \setlength{\tabcolsep}{4pt}
-      \begin{tabular}{@{}c|c|c|c|c|c@{}}
+      \begin{tabular}{@{}c|c|l|c@{}}
         \toprule
-        шаг & \(v\) & \(\mu(p)\) & \(\mu(q)\) & \(\mu(r)\) & \(\mu(s)\)\\
+        шаг & \(v\) & \(\mathrm{lift}(\mu,v,w)\) по рёбрам
+        & \(\mathrm{Lift}(\mu,v)\)\\
         \midrule
-        0 & --- & \((0,0)\) & \((0,0)\) & \((0,0)\) & \((0,0)\)\\
-        1 & \(q\) & \((0,0)\) & \((0,1)\) & \((0,0)\) & \((0,0)\)\\
-        2 & \(s\) & \((0,0)\) & \((0,1)\) & \((0,0)\) & \((1,0)\)\\
-        3 & \(q\) & \((0,0)\) & \((1,1)\) & \((0,0)\) & \((1,0)\)\\
+        1 & \(q\in V_1\) & \(q\to p:(0,1)\);\ \(q\to s:(0,1)\)
+        & \(\max=(0,1)\)\\
+        2 & \(s\in V_0\) & \(s\to p:(1,0)\) & \(\min=(1,0)\)\\
+        3 & \(q\in V_1\) & \(q\to p:(0,1)\);\ \(q\to s:(1,1)\)
+        & \(\max=(1,1)\)\\
         \bottomrule
       \end{tabular}
+
+      \vspace{1mm}
+      {\scriptsize порядок:
+      \((0,0)\prec(0,1)\prec(1,0)\prec(1,1)\)}
     \end{column}
   \end{columns}
 
   \vspace{-1.5mm}
   \begin{enumerate}
-    \item \(q\in V_1\), \(\Omega(q)=1\): для \(q\to p\) нужен порог \((0,1)\),
-      для \(q\to s\) при старом \(\mu(s)=(0,0)\) --- тоже \((0,1)\);
-      максимум \((0,1)\).
-    \item \(s\in V_0\), \(\Omega(s)=3\): сравнение только по \(r_3\);
-      для \(s\to p\) достаточно \((1,0)\).
-    \item После этого для \(q\to s\) нужен порог \((1,1)\);
-      для \(q\to p\) --- \((0,1)\); максимум \((1,1)\).
+    \item \(q\in V_1\), \(\Omega(q)=1\): \(\mu(q)=(0,0)\). Для \(q\to p\)
+      и \(q\to s\) нужно \(\sigma\succ_1(0,0)\); минимум \((0,1)\).
+      Оба порога равны \((0,1)\), максимум \((0,1)\).
+    \item \(s\in V_0\), \(\Omega(s)=3\): усечение до \(r_3\);
+      нужно \(\sigma\succ_3(0)\), минимум \((1,0)\).
+    \item \(q\in V_1\): теперь \(\mu(s)=(1,0)\). Для \(q\to s\) нужно
+      \(\sigma\succ_1(1,0)\), минимум \((1,1)\); для \(q\to p\) ---
+      \((0,1)\); максимум \((1,1)\). Дальнейших подъёмов нет.
   \end{enumerate}
-  Система стабилизировалась в конечной мере со слайда~6.
 \end{frame}
 
 \begin{frame}{Когда мера «ломается»: значение \(\top\)}
